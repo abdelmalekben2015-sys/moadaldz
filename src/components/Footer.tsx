@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({
             
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
               «معدل DZ — احسب معدلك، اعرف فرصتك، واستعد للنجاح».
-              المنصة الجزائرية المستقلة الأولى المتخصصة في حساب المعدلات الفصلية والسنوية ومعدلات الاستدراك بجميع الأطوار وفق المعاملات الرسمية المعتمدة.
+              المنصة الجزائرية المستقلة المتخصصة في حساب المعدلات الفصلية والسنوية ومعدلات الاستدراك بجميع الأطوار وفق معاملات وقواعد المناهج الدراسية في الجزائر.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
@@ -91,7 +91,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* العمود 3: مقالات ودليل المعدلات */}
           <div>
-            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-3">دليل وشروحات رسمية</h4>
+            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-3">أدلة وشروحات تعليمية</h4>
             <ul className="space-y-2 text-xs">
               {ARTICLES_DB.slice(0, 4).map((art) => (
                 <li key={art.slug}>
@@ -105,7 +105,7 @@ export const Footer: React.FC<FooterProps> = ({
               ))}
               <li>
                 <button onClick={() => navigate('/guide')} className="text-emerald-400 font-bold hover:underline">
-                  جميع الشروحات الموثقة ←
+                  جميع الأدلة التعليمية ←
                 </button>
               </li>
             </ul>

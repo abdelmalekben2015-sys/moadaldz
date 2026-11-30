@@ -135,10 +135,10 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <h1 className="text-xl md:text-3xl font-black text-slate-800">
-              حاسبة المعدل الفصلي بالمعاملات (2026/2027)
+              حاسبة المعدل الفصلي والسنوي بالمعاملات في الجزائر
             </h1>
             <p className="text-xs text-slate-500 mt-1">
-              أدخل علامات التقويم والفروض والاختبارات لحساب المعدل الفصلي العام والمجموع الموزون بالمعاملات الرسمية.
+              أداة استرشادية لحساب معدل الفصول الثلاثة والمعدل السنوي للابتدائي والمتوسط والثانوي بالمعاملات الدراسية.
             </p>
           </div>
 
@@ -192,7 +192,7 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
             <div className="w-full p-2 bg-emerald-50/70 border border-emerald-200/60 rounded-xl flex items-center gap-2 text-xs text-emerald-900">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               <div>
-                <span className="font-bold block">القاعدة المعتمدة:</span>
+                <span className="font-bold block">طريقة الحساب المطبقة:</span>
                 <span className="text-[11px] text-emerald-800">{currentCurriculum.ruleDescription}</span>
               </div>
             </div>
@@ -252,7 +252,7 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
       {/* جدول إدخال العلامات للمواد */}
       <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
         <div className="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-bold text-xs text-slate-800">قائمة المواد والمعاملات المعتمدة</span>
+          <h2 className="font-bold text-xs text-slate-800">جدول إدخال علامات المواد والمعاملات الدراسية</h2>
           <div className="flex items-center gap-2">
             <button
               onClick={handleSave}
@@ -444,7 +444,7 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
             كيف يُحسب المعدل الفصلي والمعدل السنوي؟
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            تعتمد حاسبة المعدل الفصلي في منصة «معدل DZ» على القواعد الرسمية الصادرة عن وزارة التربية الوطنية الجزائرية (ابتدائي، متوسط، وثانوي)، مما يمنح التلميذ والولي فهماً واضحاً لكيفية تكوّن كل نقطة حتى استخراج المعدل السنوي.
+            تعتمد حاسبة المعدل الفصلي في منصة «معدل DZ» على القواعد التربوية المعمول بها في الجزائر (ابتدائي، متوسط، وثانوي)، وتُعد أداة استرشادية تمنح التلميذ والولي فهماً واضحاً لكيفية تكوّن كل نقطة حتى استخراج المعدل السنوي.
           </p>
         </div>
 

@@ -198,16 +198,16 @@ export const RattrapageCalculator: React.FC<RattrapageCalculatorProps> = ({ onSa
           <div className="flex items-center gap-2 mb-3">
             <span className="bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-full text-xs flex items-center gap-1.5 shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-slate-950" />
-              المحرك الحسابي المعتمد لعام 2026/2027
+              مرجع حسابي استرشادي لموسم 2026/2027
             </span>
           </div>
 
           <h1 className="text-2xl md:text-4xl font-black mb-3 tracking-tight text-white">
-            حاسبة معدل الاستدراك في الجزائر 2026/2027
+            حاسبة معدل الاستدراك للمتوسط والثانوي في الجزائر
           </h1>
           <p className="text-emerald-100/90 text-xs md:text-sm leading-relaxed mb-6">
-            أقوى أداة تفاعلية جزائرية لمحاكاة نتائج الامتحان الاستدراكي. تعتمد على القاعدة الرسمية الصارمة:
-            <strong className="text-amber-300"> «الاحتفاظ بالنقطة الأفضل لصالح التلميذ: MAX(النقطة السابقة، نقطة الاستدراك)»</strong>.
+            أداة استرشادية لمحاكاة نتائج الامتحان الاستدراكي (Rattrapage) وحساب أثر تحسين كل مادة على معدلك السنوي وفق قاعدة الاحتفاظ بالنقطة الأفضل لصالح التلميذ:
+            <strong className="text-amber-300"> «MAX(النقطة السابقة، نقطة الاستدراك)»</strong>.
           </p>
 
           {/* محدد المستوى والشعبة */}
@@ -344,7 +344,7 @@ export const RattrapageCalculator: React.FC<RattrapageCalculatorProps> = ({ onSa
               <div className="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-xs">
                 <Compass className="w-4 h-4" />
               </div>
-              <h2 className="text-base font-bold text-slate-900">أداة «خطتي للنجاح في الاستدراك»</h2>
+              <h2 className="text-base font-bold text-slate-900">تحديد المواد ذات الأولوية لرفع معدل الاستدراك (خطتي للنجاح)</h2>
             </div>
             <p className="text-xs text-slate-600 mt-1">
               حدد المواد ذات المعامل المرتفع لتحقيق أقصى زيادة في المعدل بأقل جهد في المراجعة.
@@ -397,7 +397,7 @@ export const RattrapageCalculator: React.FC<RattrapageCalculatorProps> = ({ onSa
       <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-5">
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
           <div>
-            <h3 className="text-base font-bold text-slate-800">محاكاة علامات المواد</h3>
+            <h2 className="text-base font-bold text-slate-800">محاكاة علامات المواد في الاستدراك</h2>
             <p className="text-xs text-slate-500">عدل العلامة الأصلية وعلامة الاستدراك باستخدام شريط التمرير أو الصندوق الرقمي</p>
           </div>
           <span className="text-xs text-slate-500">

@@ -197,7 +197,7 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({ onSa
           <div className="flex items-center gap-2 mb-2">
             <span className="bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-full text-xs flex items-center gap-1.5 shadow-xs">
               <Award className="w-3.5 h-3.5 text-slate-950" />
-              نظام التعليم العالي الجزائري LMD (القرار 712)
+              مرجع استرشادي لنظام التعليم العالي LMD (القرار 712)
             </span>
           </div>
 
@@ -205,7 +205,7 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({ onSa
             حاسبة معدل الجامعة LMD الجزائر — حساب معدل L1 MI و L1 ST 2026
           </h1>
           <p className="text-emerald-100/90 text-xs md:text-sm leading-relaxed max-w-2xl">
-            أداة دقيقة لحساب معدل السداسي الجامعي 2026 لتخصصي رياضيات وإعلام آلي (L1 MI) وعلوم وتكنولوجيا (L1 ST)، مع حساب معدل المقاييس، الأرصدة المكتسبة (30 رصيداً)، التعويض السداسي التلقائي عند 10/20، ومحاكاة امتحان الاستدراك الجامعي.
+            أداة استرشادية لحساب معدل السداسي الجامعي 2026 لتخصصي رياضيات وإعلام آلي (L1 MI) وعلوم وتكنولوجيا (L1 ST)، مع حساب معدل المقاييس، الأرصدة المكتسبة (30 رصيداً)، التعويض السداسي التلقائي عند 10/20، ومحاكاة امتحان الاستدراك الجامعي.
           </p>
 
           {/* اختيار التخصص الجامعي */}
@@ -307,7 +307,7 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({ onSa
       {/* جدول المقاييس الجامعية */}
       <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
         <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-          <span className="font-bold text-xs text-slate-700">المقاييس وتوزيع نسب التقييم المستمر والامتحان</span>
+          <h2 className="font-bold text-xs text-slate-700">جدول المقاييس وحساب معدل السداسي والأرصدة</h2>
           <span className="text-xs text-slate-500">
             صيغة المقياس: (TD × 40%) + (MAX[امتحان، استدراك] × 60%)
           </span>
@@ -563,7 +563,7 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({ onSa
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
           <div className="space-y-2.5">
             <h2 className="text-base sm:text-lg font-black text-slate-900">
-              كيفية استعمال حاسبة المعدل الجامعي
+              خطوات استعمال حاسبة المعدل الجامعي LMD
             </h2>
             <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
               <li>
@@ -583,7 +583,7 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({ onSa
 
           <div className="space-y-2.5">
             <h2 className="text-base sm:text-lg font-black text-slate-900">
-              آلية التعويض ومحاكاة الاستدراك في التطبيق
+              آلية التعويض وحساب الاستدراك في نظام LMD
             </h2>
             <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
               <li>

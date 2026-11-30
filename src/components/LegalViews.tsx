@@ -17,7 +17,7 @@ export const PrivacyPolicyPage: React.FC = () => (
         <Shield className="w-5 h-5" />
         <span className="font-bold text-xs">حماية البيانات والخصوصية</span>
       </div>
-      <h1 className="text-xl md:text-3xl font-black text-slate-900">سياسة الخصوصية</h1>
+      <h1 className="text-xl md:text-3xl font-black text-slate-900">سياسة الخصوصية وحماية البيانات في معدل DZ</h1>
       <p className="text-xs text-slate-500 mt-1">تاريخ السريان والتحديث: الموسم الدراسي 2026/2027</p>
     </div>
 
@@ -90,7 +90,7 @@ export const TermsPage: React.FC = () => (
         <FileText className="w-5 h-5" />
         <span className="font-bold text-xs">الشروط التنظيمية</span>
       </div>
-      <h1 className="text-xl md:text-3xl font-black text-slate-900">شروط الاستخدام</h1>
+      <h1 className="text-xl md:text-3xl font-black text-slate-900">شروط استخدام منصة معدل DZ</h1>
     </div>
 
     <p>
@@ -112,7 +112,7 @@ export const DisclaimerPage: React.FC = () => (
         <AlertTriangle className="w-5 h-5" />
         <span className="font-bold text-xs">بيان الشفافية القانونية</span>
       </div>
-      <h1 className="text-xl md:text-3xl font-black text-slate-900">إخلاء المسؤولية المنهجي</h1>
+      <h1 className="text-xl md:text-3xl font-black text-slate-900">إخلاء المسؤولية والطبيعة الاسترشادية للحسابات</h1>
     </div>
 
     <div className="p-4 bg-amber-50 border-r-4 border-amber-500 rounded-2xl text-amber-950 font-medium text-xs leading-relaxed">
@@ -132,14 +132,14 @@ export const AboutPage: React.FC = () => (
         <GraduationCap className="w-5 h-5" />
         <span className="font-bold text-xs">فريق العمل والرؤية</span>
       </div>
-      <h1 className="text-xl md:text-3xl font-black text-slate-900">من نحن — قصة «معدل DZ»</h1>
+      <h1 className="text-xl md:text-3xl font-black text-slate-900">من نحن — عن منصة معدل DZ</h1>
     </div>
 
     <p>
       مشروع <strong>«معدل DZ»</strong> وُلد من واقع الحاجة الماسة لدى التلاميذ وأولياء الأمور في الجزائر إلى منصة رقمية عربية سريعة، دقيقة وخالية من التعقيدات والإعلانات المزعجة، تُساعدهم على معرفة أين يقفون في تحصيلهم الدراسي ومحاكاة فرص النجاح في الامتحان الاستدراكي.
     </p>
 
-    <h2 className="text-base font-bold text-slate-900 pt-2">قيمنا الأساسية:</h2>
+    <h2 className="text-base font-bold text-slate-900 pt-2">قيمنا ومبادئ عمل المنصة:</h2>
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
       <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
         <h3 className="font-bold text-slate-900 text-xs mb-1">1. الدقة الحسابية الصارمة</h3>
@@ -213,7 +213,7 @@ export const ContactPage: React.FC = () => {
         <div className="flex items-start gap-2.5">
           <Info className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
           <div className="space-y-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <p className="font-bold text-slate-900">آلية التواصل المعتمدة:</p>
+            <h2 className="font-bold text-slate-900">آلية التواصل المباشر مع فريق الموقع:</h2>
             <p>
               يتم التواصل مباشرة مع إدارة ومطور منصة «معدل DZ» عبر البريد الإلكتروني الرسمي للمشروع. عند إرسال النموذج أدناه سيُفتح تطبيق البريد الإلكتروني لديك برسالة جاهزة للإرسال، أو يمكنك مراسلتنا مباشرة عبر العنوان التالي:
             </p>

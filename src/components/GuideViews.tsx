@@ -25,13 +25,13 @@ export const GuideListView: React.FC<GuideListViewProps> = ({ navigate }) => {
         <div className="relative z-10">
           <span className="bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-full text-xs inline-flex items-center gap-1.5 shadow-xs mb-3">
             <BookOpen className="w-3.5 h-3.5 text-slate-950" />
-            المحتوى التعليمي الموثق
+            أدلة وشروحات تعليمية استرشادية
           </span>
         <h1 className="text-2xl md:text-4xl font-black tracking-tight">
-          دليل حساب المعدلات والاستدراك في الجزائر
+          أدلة حساب المعدلات والاستدراك ونظام LMD في الجزائر
         </h1>
         <p className="text-emerald-100/90 text-xs md:text-sm leading-relaxed max-w-2xl">
-          مقالات تعليمية موثقة وشروحات رسمية مستندة إلى المناشير والقرارات الوزارية الصادرة عن وزارة التربية الوطنية ووزارة التعليم العالي.
+          مقالات وشروحات تعليمية مبسطة تساعد التلاميذ والطلبة وأولياء الأمور على فهم طرق حساب المعدلات، الامتحان الاستدراكي، ونظام الأرصدة الجامعي LMD في الجزائر.
         </p>
       </div>
     </div>
@@ -132,7 +132,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ slug, navigate }) => {
         <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
           <div className="flex items-center gap-1.5 font-bold text-slate-900">
             <Building className="w-4 h-4 text-emerald-600" />
-            <span>المستند والمصدر الرسمي المعتمد:</span>
+            <span>المرجع التربوي والمصدر:</span>
           </div>
           <p className="text-slate-600">{article.source}</p>
           {article.decreeNumber && (

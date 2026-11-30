@@ -55,7 +55,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         {/* شارة أعلى القسم الرئيسي */}
         <div className="mb-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-400/30 text-[#FEF08A] text-xs font-bold shadow-xs">
           <Sparkles className="w-3.5 h-3.5 text-[#FEF08A]" />
-          <span>الحاسبة الذكية الأولى لموسم 2026/2027</span>
+          <span>منصة استرشادية لحساب المعدلات لموسم 2026/2027</span>
         </div>
 
         {/* العنوان الرئيسي */}
@@ -63,8 +63,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
           className="text-2xl sm:text-4xl md:text-5xl font-black text-[#FFFFFF] tracking-tight leading-tight md:leading-snug mb-3"
           style={{ color: '#1a1a22' }}
         >
-          احسب معدلك، اعرف فرصتك،<br />
-          واستعد للنجاح بكل ثقة
+          حاسبة المعدل الفصلي والسنوي<br />
+          والاستدراك في الجزائر
         </h1>
 
         {/* الفقرة الوصفية */}
@@ -128,7 +128,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
             
             <h2 className="text-lg sm:text-xl md:text-2xl font-black text-slate-900">
-              أداة «خطتي للنجاح في الاستدراك 2026/2027»
+              حاسبة الاستدراك 2026/2027: خطتك لرفع المعدل والنجاح
             </h2>
             
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
@@ -155,7 +155,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             دليل التلميذ الجزائري
           </span>
           <h2 className="text-base sm:text-lg md:text-xl font-black text-slate-900">
-            كيف يُحتسب المعدل الفصلي والسنوي في المنظومة التربوية الجزائرية؟
+            كيف يُحسب المعدل الفصلي والسنوي في النظام التربوي الجزائري؟
           </h2>
           <p className="text-xs text-slate-600 font-medium leading-relaxed max-w-4xl">
             تعتمد وزارة التربية الوطنية الجزائرية نظام المراقبة المستمرة والاختبارات الموقعية لتقييم كفاءة التلميذ. يتكون المعدل الفصلي للمادة من مزيج متوازن بين أداء التلميذ في القسم (التقويم المستمر)، الفروض المحروسة، والاختبارات الفصلية التي تأخذ النصيب الأكبر (ضعف وزن الفرض).
@@ -192,9 +192,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <span className="w-5 h-5 rounded bg-amber-100 text-amber-800 text-xs font-black flex items-center justify-center">
               3
             </span>
-            <h3 className="font-bold text-xs sm:text-sm text-slate-900">المعاملات المعتمدة</h3>
+            <h3 className="font-bold text-xs sm:text-sm text-slate-900">المعاملات الدراسية</h3>
             <p className="text-[11px] text-slate-600 font-medium leading-relaxed">
-              يُضرب معدل كل مادة في معاملها الرسمي الخاص بشعبتك أو مستواك، ثم تُقسم النتيجة على مجموع المعاملات لإخراج المعدل العام.
+              يُضرب معدل كل مادة في معاملها المحدد لشعبتك أو مستواك، ثم تُقسم النتيجة على مجموع المعاملات لاستخراج المعدل العام.
             </p>
           </div>
 
@@ -205,10 +205,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section className="bg-white/80 border border-slate-200/70 rounded-2xl p-5 sm:p-7 md:p-8 shadow-xs space-y-4">
         <div className="text-center space-y-1">
           <h2 className="text-lg sm:text-xl font-black text-slate-900">
-            الأسئلة الشائعة حول المعدلات والاستدراك
+            الأسئلة الشائعة حول حساب المعدلات والاستدراك في الجزائر
           </h2>
           <p className="text-xs text-slate-600 font-medium">
-            إجابات واضحة وموثوقة استناداً إلى النصوص التنظيمية السارية
+            إجابات استرشادية واضحة استناداً إلى القواعد التربوية المعمول بها
           </p>
         </div>
 

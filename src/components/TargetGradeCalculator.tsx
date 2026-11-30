@@ -43,13 +43,13 @@ export const TargetGradeCalculator: React.FC = () => {
         <div className="relative z-10">
           <span className="bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-full text-xs inline-flex items-center gap-1.5 shadow-xs mb-3">
             <TrendingUp className="w-3.5 h-3.5 text-slate-950" />
-            الحاسبة الرياضية المعكوسة
+            أداة استرشادية لحساب النقطة المطلوبة
           </span>
           <h1 className="text-2xl md:text-4xl font-black tracking-tight mb-2">
-            ما العلامة التي أحتاجها للنجاح؟
+            حاسبة المعدل المستهدف: كم أحتاج في الاختبار للنجاح؟
           </h1>
           <p className="text-emerald-100/90 text-xs md:text-sm leading-relaxed max-w-2xl">
-            أدخل هدفك المنشود وعلاماتك السابقة في الفروض والتقويم لتعرف بدقة متناهية كم يجب أن تأخذ على ورقة الاختبار، مع تنبيه فوري إذا كان الهدف ممكناً أو مستحيلاً.
+            أدخل المعدل المستهدف وعلاماتك السابقة في التقويم والفروض لتقدير النقطة المطلوبة على ورقة الاختبار، مع تنبيه فوري يوضح مدى إمكانية تحقيق هدفك.
           </p>
         </div>
       </div>
@@ -60,7 +60,7 @@ export const TargetGradeCalculator: React.FC = () => {
         {/* عمود المدخلات */}
         <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-5">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="text-base font-bold text-slate-800">معطيات الهدف والمادة المستهدفة</h2>
+            <h2 className="text-base font-bold text-slate-800">إدخال معطيات المعدل المستهدف والمادة</h2>
             <span className="text-[11px] text-slate-400">معادلة عكسية حتمية</span>
           </div>
 
