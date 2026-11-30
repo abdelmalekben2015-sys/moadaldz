@@ -437,61 +437,70 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
         </div>
       </div>
 
-      {/* قسم تعليمي شارح لحساب المعدل الفصلي */}
-      <section className="bg-white text-slate-800 rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs mb-24 space-y-5 text-right">
+      {/* قسم تعليمي شارح لحساب المعدل الفصلي والسنوي */}
+      <section className="bg-white text-slate-800 rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-xs mb-24 space-y-6 text-right">
         <div className="border-b border-slate-100 pb-4 space-y-2">
           <h2 className="text-lg sm:text-2xl font-black text-slate-900">
-            الدليل الشامل لحساب المعدل الفصلي في الجزائر 2026/2027
+            كيف يُحسب المعدل الفصلي والمعدل السنوي؟
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            تعتمد حاسبة المعدل الفصلي في منصة «معدل DZ» على الصيغ الرسمية الصادرة عن وزارة التربية الوطنية الجزائرية لجميع الأطوار التعليمية (الابتدائي، المتوسط، والثانوي بجميع شعبه)، مما يضمن مطابقة تامة لكشوف النقاط الرسمية.
+            تعتمد حاسبة المعدل الفصلي في منصة «معدل DZ» على القواعد الرسمية الصادرة عن وزارة التربية الوطنية الجزائرية (ابتدائي، متوسط، وثانوي)، مما يمنح التلميذ والولي فهماً واضحاً لكيفية تكوّن كل نقطة حتى استخراج المعدل السنوي.
           </p>
         </div>
 
-        <div className="space-y-3">
-          <h3 className="text-sm sm:text-base font-bold text-slate-900">
-            1. كيفية حساب معدل المادة الواحدة في المتوسط والثانوي
-          </h3>
-          <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <li>
-              <strong>المواد ذات فرض واحد:</strong> يُحسب معدل المادة بجمع علامة التقويم المستمر وعلامة الفرض المحروس مع ضعف علامة الاختبار الفصلي ثم القسمة على 4: <span className="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-900">(التقويم + الفرض + الاختبار × 2) ÷ 4</span>.
-            </li>
-            <li>
-              <strong>المواد ذات فرضين محروسين:</strong> يُستخرج أولاً متوسط الفرضين <span className="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-900">(الفرض 1 + الفرض 2) ÷ 2</span>، ثم يُدرج في المعادلة الأساسية مع التقويم المستمر وضعف الاختبار وتُقسم النتيجة على 4.
-            </li>
-            <li>
-              <strong>المواد بدون تقويم مستمر:</strong> في حال عدم احتساب نقطة تقويم مستمر لمادة معينة، يُعتمد الفرض والاختبار فقط عبر الصيغة <span className="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-900">(الفرض + الاختبار × 2) ÷ 3</span>.
-            </li>
-          </ul>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900">
+              1. دور التقويم المستمر والفروض والاختبارات
+            </h3>
+            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li>
+                <strong>التقويم المستمر:</strong> يعكس المشاركة الصفية والواجبات والسلوك والمواظبة طوال الفصل.
+              </li>
+              <li>
+                <strong>الفروض المحروسة:</strong> فرض واحد في أغلب المواد، أو فرضان في المواد الأساسية حيث يُحسب متوسطهما أولاً.
+              </li>
+              <li>
+                <strong>الاختبار الفصلي (× 2):</strong> يمثل نصف وزن المادة، وتُحسب المادة بالصيغة <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-900">(التقويم + الفرض + الاختبار × 2) ÷ 4</span> (أو <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-900">(الفرض + الاختبار × 2) ÷ 3</span> عند غياب التقويم).
+              </li>
+            </ul>
+          </div>
+
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900">
+              2. دور المعاملات وحساب المعدل السنوي
+            </h3>
+            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li>
+                <strong>المعاملات وحساب الفصل:</strong> يُضرب معدل كل مادة في معاملها الرسمي، ثم يُجمع ناتج جميع المواد ويُقسم على مجموع المعاملات لاستخراج <strong>المعدل الفصلي العام</strong>.
+              </li>
+              <li>
+                <strong>المعدل السنوي العام:</strong> يُحسب في نهاية السنة الدراسية بجمع معدلات الفصول الثلاثة وقسمتها على 3: <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-900">(الفصل 1 + الفصل 2 + الفصل 3) ÷ 3</span>.
+              </li>
+              <li>
+                <strong>عتبة الانتقال والتقديرات:</strong> النجاح في المتوسط والثانوي من <strong>10.00 / 20</strong> (وفي الابتدائي من 5.00 / 10)، مع منح التشجيع (≥ 12) ولوحة الشرف (≥ 14) والتهنئة (≥ 16) والامتياز (≥ 18).
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="space-y-3">
-          <h3 className="text-sm sm:text-base font-bold text-slate-900">
-            2. حساب المعدل الفصلي العام بالمعاملات والتقديرات الشرفية
+        {/* مثال تطبيقي مختصر بالأرقام للطالب والولي */}
+        <div className="p-4 sm:p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+          <h3 className="text-sm sm:text-base font-black text-emerald-950">
+            مثال تطبيقي بالأرقام للطالب والولي
           </h3>
-          <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+            لنفترض أن تلميذاً تحصل في مادة <strong>الرياضيات (معامل 4)</strong> على <strong>14</strong> في التقويم، و<strong>12</strong> في الفرض، و<strong>13</strong> في الاختبار:
+          </p>
+          <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
             <li>
-              <strong>النقاط الموزونة:</strong> يُضرب معدل كل مادة في معاملها الرسمي الخاص بالمستوى أو الشعبة، وتُجمع كل النقاط الموزونة معاً.
+              <strong>حساب معدل المادة:</strong> <span className="font-mono bg-white px-2 py-0.5 rounded border border-emerald-200 font-bold text-emerald-900">(14 + 12 + 13 × 2) ÷ 4 = 52 ÷ 4 = 13.00 / 20</span>.
             </li>
             <li>
-              <strong>المعدل العام:</strong> يُقسم مجموع النقاط الموزونة على مجموع معاملات المواد المدروسة لاستخراج المعدل الفصلي بدقة رقمين عشريين.
+              <strong>النقاط الموزونة للمادة:</strong> نضرب المعدل في المعامل: <span className="font-mono bg-white px-2 py-0.5 rounded border border-emerald-200 font-bold text-emerald-900">13.00 × 4 = 52.00 نقطة</span>، وتُكرر العملية لبقية المواد ثم يُقسم المجموع على مجموع المعاملات لإخراج معدل الفصل.
             </li>
             <li>
-              <strong>التقديرات والامتيازات المدرسية:</strong> تمنح مجالس الأقسام تقدير «امتياز» للمعدل ≥ 18، و«تهنئة» من 16 إلى 17.99، و«لوحة شرف» من 14 إلى 15.99، و«تشجيع» من 12 إلى 13.99، بينما تُعد عتبة النجاح والانتقال الرسمية 10.00/20 في المتوسط والثانوي (و5.00/10 في الابتدائي).
-            </li>
-          </ul>
-        </div>
-
-        <div className="space-y-3">
-          <h3 className="text-sm sm:text-base font-bold text-slate-900">
-            3. نصائح لاستخدام الحاسبة بفعالية
-          </h3>
-          <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <li>
-              يمكنك إضافة أي مادة اختيارية (مثل اللغة الأمازيغية أو لغة ثالثة) عبر زر <strong>«إضافة مادة إضافية»</strong> وتعديل معاملها حسب مستواك.
-            </li>
-            <li>
-              احفظ نتيجتك محلياً في متصفحك بالضغط على <strong>«حفظ النتيجة»</strong> للمقارنة بين الفصول الثلاثة أو طباعة كشف النقاط مباشرة.
+              <strong>حساب المعدل السنوي:</strong> إذا تحصل التلميذ في الفصول الثلاثة على <strong>11.50</strong> و<strong>12.00</strong> و<strong>12.50</strong>، يكون المعدل السنوي: <span className="font-mono bg-white px-2 py-0.5 rounded border border-emerald-200 font-bold text-emerald-900">(11.50 + 12.00 + 12.50) ÷ 3 = 12.00 / 20</span> (ناجح بتقدير تشجيع).
             </li>
           </ul>
         </div>

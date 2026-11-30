@@ -103,8 +103,8 @@ export default function App() {
       title = "ما العلامة التي أحتاجها للنجاح؟ الحاسبة العكسية | معدل DZ";
       desc = "أداة رياضية ذكية تحسب لك العلامة المحددة الواجب تحصيلها في ورقة الاختبار لتحقيق معدل النجاح المرغوب مع تنبيه بالإمكانية.";
     } else if (currentPath === '/university') {
-      title = "حاسبة المعدل الجامعي ونظام الأرصدة LMD الجزائر | معدل DZ";
-      desc = "حساب معدل المقاييس، معدل السداسي، ورصيد الوحدات مع احتساب قاعدة التعويض السداسي والسنوي التلقائي عند 10/20.";
+      title = "حاسبة معدل الجامعة LMD الجزائر | حساب معدل L1 ST و L1 MI 2026";
+      desc = "حاسبة معدل الجامعة LMD الجزائر لحساب معدل السداسي الجامعي 2026، حساب معدل L1 ST و حساب معدل L1 MI مع الأرصدة (30 رصيداً)، التعويض التلقائي ومحاكاة الاستدراك.";
     } else if (currentPath === '/guide') {
       title = "دليل حساب المعدلات والاستدراك في الجزائر | معدل DZ";
       desc = "مقالات وشروحات موثقة ومستندة إلى المناشير والقرارات الوزارية الصادرة عن وزارة التربية الوطنية والتعليم العالي.";
@@ -137,6 +137,34 @@ export default function App() {
     if (metaDesc) {
       metaDesc.setAttribute('content', desc);
     }
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', desc);
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute('content', title);
+    const twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute('content', desc);
+
+    const metaKeywords = document.querySelector('meta[name="keywords"]');
+    if (metaKeywords) {
+      metaKeywords.setAttribute(
+        'content',
+        currentPath === '/university'
+          ? 'حساب معدل الجامعة ST 2026, حساب معدل L1 ST, حساب معدل L1 MI, حساب معدل السداسي الجامعي, حاسبة معدل الجامعة LMD الجزائر, نظام LMD, الأرصدة 30, التعويض الجامعي'
+          : 'حساب معدل الاستدراك, معدل DZ, حساب المعدل الفصلي, حاسبة الاستدراك الجزائر, معدل البيام BEM, معدل البكالوريا BAC, حاسبة المعدل الجامعي LMD, حساب المعدل بالمعاملات'
+      );
+    }
+
+    const canonicalUrl = `${window.location.origin}${currentPath}`;
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
   }, [currentPath]);
 
   // تصيير المحتوى حسب المسار الحالي
@@ -160,7 +188,7 @@ export default function App() {
       return <TargetGradeCalculator />;
     }
     if (currentPath === '/university') {
-      return <UniversityCalculator onSaveResult={handleSaveResult} />;
+      return <UniversityCalculator onSaveResult={handleSaveResult} navigate={navigate} />;
     }
     if (currentPath === '/guide') {
       return <GuideListView navigate={navigate} />;

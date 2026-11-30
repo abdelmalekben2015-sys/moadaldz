@@ -7,22 +7,22 @@
 import React, { useState } from 'react';
 import { 
   Shield, FileText, AlertTriangle, Mail, Send, 
-  CheckCircle2, Info, GraduationCap
+  CheckCircle2, Info, GraduationCap, Copy, Check
 } from 'lucide-react';
 
 export const PrivacyPolicyPage: React.FC = () => (
-  <div className="max-w-3xl mx-auto bg-white p-6 md:p-10 rounded-3xl border border-slate-200 shadow-xs space-y-5 text-xs md:text-sm text-slate-700 leading-relaxed">
+  <div className="max-w-3xl mx-auto bg-white p-6 md:p-10 rounded-3xl border border-slate-200 shadow-xs space-y-5 text-xs md:text-sm text-slate-700 leading-relaxed mb-24 text-right">
     <div className="border-b border-slate-100 pb-4">
       <div className="flex items-center gap-2 text-emerald-600 mb-1">
         <Shield className="w-5 h-5" />
         <span className="font-bold text-xs">حماية البيانات والخصوصية</span>
       </div>
       <h1 className="text-xl md:text-3xl font-black text-slate-900">سياسة الخصوصية</h1>
-      <p className="text-xs text-slate-400 mt-1">تاريخ السريان: الموسم الدراسي 2026/2027</p>
+      <p className="text-xs text-slate-500 mt-1">تاريخ السريان والتحديث: الموسم الدراسي 2026/2027</p>
     </div>
 
     <p>
-      نحن في منصة <strong>«معدل DZ»</strong> نولي أقصى درجات الاهتمام لخصوصية وأمان بيانات التلاميذ، الطلبة، وأولياء الأمور. توضح هذه الوثيقة التزامنا الصارم بعدم جمع أو استغلال أي معلومات خاصة.
+      نحن في منصة <strong>«معدل DZ»</strong> (<code>moadaldz.pages.dev</code>) نولي أقصى درجات الاهتمام لخصوصية وأمان بيانات التلاميذ، الطلبة، وأولياء الأمور. توضح هذه الوثيقة التزامنا بحماية خصوصيتك أثناء استخدام حاسبات المعدلات.
     </p>
 
     <h2 className="text-base font-bold text-slate-900 pt-2">1. الحسابات المحلية (Client-Side Privacy)</h2>
@@ -32,12 +32,53 @@ export const PrivacyPolicyPage: React.FC = () => (
 
     <h2 className="text-base font-bold text-slate-900 pt-2">2. ميزة التخزين المحلي (LocalStorage)</h2>
     <p>
-      عند استخدام زر «حفظ النتيجة»، يتم تخزين البيانات مؤقتاً في ذاكرة متصفحك الخاصة (LocalStorage) لتمكينك من مراجعة كشف النقاط لاحقاً. هذه البيانات تبقى تحت تصرفك الكامل ويمكنك حذفها في أي وقت بمسح بيانات التصفح أو عبر زر الحذف المتاح داخل التطبيق.
+      عند استخدام زر «حفظ النتيجة»، يتم تخزين البيانات محلياً في ذاكرة متصفحك الخاصة (LocalStorage) لتمكينك من مراجعة كشف النقاط لاحقاً. هذه البيانات تبقى على جهازك فقط وتحت تصرفك الكامل، ويمكنك حذفها في أي وقت بمسح بيانات التصفح أو عبر زر الحذف المتاح داخل التطبيق.
     </p>
 
-    <h2 className="text-base font-bold text-slate-900 pt-2">3. الإعلانات والشركاء (Google AdSense)</h2>
+    <h2 className="text-base font-bold text-slate-900 pt-2">3. ملفات تعريف الارتباط (Cookies)، التحليلات، والإعلانات (Google AdSense)</h2>
     <p>
-      قد يعرض الموقع إعلانات غير مزعجة من خلال شبكة Google AdSense لتغطية تكاليف الخوادم وتطوير المنصة. قد تستخدم ملفات تعريف الارتباط (Cookies) لعرض إعلانات ملائمة بناءً على الاهتمامات التعليمية العامة، دون جمع أي معرفات شخصية حساسة.
+      يستخدم موقع «معدل DZ» ملفات تعريف الارتباط (Cookies) وتقنيات قياس مماثلة للأغراض التالية فقط:
+    </p>
+    <ul className="list-disc list-inside space-y-2 text-slate-700">
+      <li>
+        <strong>التحليلات وقياس الأداء (Google Analytics):</strong> لفهم عدد الزيارات والصفحات الأكثر فائدة للطلبة وتحسين سرعة وجودة التجربة دون ربط هذه الإحصائيات بعلاماتك الدراسية أو هويتك الشخصية.
+      </li>
+      <li>
+        <strong>عرض الإعلانات (Google AdSense):</strong> قد يعرض الموقع إعلانات من خلال شبكة Google AdSense لتغطية تكاليف التشغيل والتطوير المجاني. قد تستخدم Google وشركاؤها ملفات تعريف الارتباط (مثل ملف تعريف الارتباط الإعلاني) لعرض إعلانات ملائمة بناءً على زيارات المستخدم السابقة للموقع أو لمواقع أخرى، دون جمع أي معلومات دراسية حساسة.
+      </li>
+    </ul>
+
+    <h2 className="text-base font-bold text-slate-900 pt-2">4. كيفية تحكم المستخدم في إعدادات المتصفح والخصوصية</h2>
+    <p>
+      تملك الحق الكامل في إدارة ملفات تعريف الارتباط والتحكم فيها في أي وقت:
+    </p>
+    <ul className="list-disc list-inside space-y-2 text-slate-700">
+      <li>
+        <strong>عبر إعدادات المتصفح:</strong> يمكنك حظر أو تقييد أو حذف ملفات تعريف الارتباط من إعدادات الخصوصية والأمان في متصفحك (مثل Chrome أو Safari أو Firefox أو Edge). ولن يؤثر تعطيل ملفات تعريف الارتباط على عمل الحاسبات، لأنها تعمل محلياً بالكامل.
+      </li>
+      <li>
+        <strong>تخصيص إعلانات Google:</strong> يمكنك تعطيل الإعلانات المخصصة وإدارة تفضيلاتك الإعلانية مباشرة عبر صفحة{' '}
+        <a
+          href="https://adssettings.google.com"
+          rel="noopener noreferrer"
+          className="text-emerald-700 font-bold underline hover:text-emerald-800"
+        >
+          إعدادات إعلانات Google
+        </a>
+        .
+      </li>
+    </ul>
+
+    <h2 className="text-base font-bold text-slate-900 pt-2">5. التواصل حول الخصوصية</h2>
+    <p>
+      لأي استفسار يخص سياسة الخصوصية أو إدارة البيانات، يمكنكم التواصل معنا عبر البريد الإلكتروني:{' '}
+      <a
+        href="mailto:abdelmalekben2015@gmail.com"
+        className="font-mono text-emerald-700 font-bold underline"
+      >
+        abdelmalekben2015@gmail.com
+      </a>
+      .
     </p>
   </div>
 );
@@ -123,44 +164,100 @@ export const AboutPage: React.FC = () => (
   </div>
 );
 
+const PROJECT_CONTACT_EMAIL = 'abdelmalekben2015@gmail.com';
+
 export const ContactPage: React.FC = () => {
   const [sent, setSent] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
 
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(PROJECT_CONTACT_EMAIL);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2500);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const subject = encodeURIComponent(`رسالة من موقع معدل DZ — ${name}`);
+    const body = encodeURIComponent(
+      `الاسم: ${name}\nالبريد الإلكتروني للمرسل: ${email}\n\nالرسالة:\n${message}`
+    );
+    window.location.href = `mailto:${PROJECT_CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     setSent(true);
     setTimeout(() => {
       setSent(false);
       setName('');
       setEmail('');
       setMessage('');
-    }, 4000);
+    }, 5000);
   };
 
   return (
-    <div className="max-w-2xl mx-auto bg-white p-6 md:p-10 rounded-3xl border border-slate-200 shadow-xs space-y-6">
+    <div className="max-w-2xl mx-auto bg-white p-6 md:p-10 rounded-3xl border border-slate-200 shadow-xs space-y-6 mb-24 text-right">
       <div className="border-b border-slate-100 pb-4">
         <div className="flex items-center gap-2 text-emerald-600 mb-1">
           <Mail className="w-5 h-5" />
           <span className="font-bold text-xs">التواصل والدعم البيداغوجي</span>
         </div>
         <h1 className="text-xl md:text-3xl font-black text-slate-900">اتصل بفريق «معدل DZ»</h1>
-        <p className="text-xs text-slate-500 mt-1">
-          يسعدنا استقبال ملاحظاتكم أو الإبلاغ عن أي تعديل وزاري جديد في معاملات المواد.
+        <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+          يسعدنا استقبال ملاحظاتكم، اقتراحاتكم، أو الإبلاغ عن أي تعديل وزاري جديد في معاملات المواد.
         </p>
+      </div>
+
+      {/* آلية التواصل المباشر بالبريد الإلكتروني */}
+      <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+        <div className="flex items-start gap-2.5">
+          <Info className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+          <div className="space-y-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <p className="font-bold text-slate-900">آلية التواصل المعتمدة:</p>
+            <p>
+              يتم التواصل مباشرة مع إدارة ومطور منصة «معدل DZ» عبر البريد الإلكتروني الرسمي للمشروع. عند إرسال النموذج أدناه سيُفتح تطبيق البريد الإلكتروني لديك برسالة جاهزة للإرسال، أو يمكنك مراسلتنا مباشرة عبر العنوان التالي:
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-emerald-200/80">
+          <a
+            href={`mailto:${PROJECT_CONTACT_EMAIL}`}
+            className="font-mono text-xs sm:text-sm text-emerald-800 font-bold underline hover:text-emerald-900"
+          >
+            {PROJECT_CONTACT_EMAIL}
+          </a>
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            {copiedEmail ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-emerald-700" />
+                <span>تم النسخ</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3.5 h-3.5" />
+                <span>نسخ البريد</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
       {sent ? (
         <div className="p-6 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl text-center space-y-2">
           <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
-          <h3 className="font-bold text-sm">شكراً لتواصلك معنا!</h3>
-          <p className="text-xs text-emerald-800">تم استلام رسالتك وسيتم الرد عليك في أقرب وقت.</p>
+          <h3 className="font-bold text-sm">تم تجهيز رسالتك للإرسال!</h3>
+          <p className="text-xs sm:text-sm text-emerald-800 leading-relaxed">
+            إذا لم يُفتح تطبيق البريد تلقائياً على جهازك، يمكنك إرسال رسالتك مباشرة إلى العنوان{' '}
+            <span className="font-mono font-bold">{PROJECT_CONTACT_EMAIL}</span>.
+          </p>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="space-y-4 text-xs sm:text-sm">
           <div>
             <label className="block font-bold text-slate-800 mb-1">الاسم الكامل</label>
             <input
@@ -169,19 +266,19 @@ export const ContactPage: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="مثلاً: محمد الجزائري"
-              className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:border-emerald-500"
+              className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-medium text-slate-900 focus:border-emerald-500"
             />
           </div>
 
           <div>
-            <label className="block font-bold text-slate-800 mb-1">البريد الإلكتروني</label>
+            <label className="block font-bold text-slate-800 mb-1">بريدك الإلكتروني للرد</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:border-emerald-500"
+              className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-medium text-slate-900 focus:border-emerald-500"
             />
           </div>
 
@@ -193,24 +290,19 @@ export const ContactPage: React.FC = () => {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="اكتب استفسارك أو اقترح مادة أو معامل لتحديثه..."
-              className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:border-emerald-500"
+              className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-medium text-slate-900 focus:border-emerald-500"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <Send className="w-4 h-4" />
-            <span>إرسال الرسالة الآن</span>
+            <span>فتح رسالة عبر البريد الإلكتروني</span>
           </button>
         </form>
       )}
-
-      <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-        <span>البريد الإلكتروني المباشر:</span>
-        <span className="font-mono text-emerald-700 font-bold">contact@moadel-dz.com</span>
-      </div>
     </div>
   );
 };

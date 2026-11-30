@@ -47,7 +47,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-            <span className="font-bold text-white">الموسم الدراسي 2026/2027 — الحساب الرسمي المعتمد والمطابق لمناهج وزارة التربية والتعليم العالي</span>
+            <span className="font-bold text-white">الموسم الدراسي 2026/2027 — مرجع حسابي استرشادي مطابق للمناهج الرسمية لوزارة التربية والتعليم العالي</span>
           </div>
 
           <div className="flex items-center gap-3">

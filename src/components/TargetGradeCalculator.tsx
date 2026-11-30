@@ -228,6 +228,55 @@ export const TargetGradeCalculator: React.FC = () => {
 
       </div>
 
+      {/* قسم تعليمي شارح لحساب النقطة المطلوبة للمعدل المستهدف */}
+      <section className="bg-white text-slate-800 rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-xs mb-24 space-y-5 text-right">
+        <div className="border-b border-slate-100 pb-4 space-y-2">
+          <h2 className="text-lg sm:text-2xl font-black text-slate-900">
+            كيف تحسب النقطة المطلوبة للوصول إلى المعدل المستهدف؟
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            تساعدك الحاسبة العكسية في التخطيط المسبق لنتائجك الدراسية بدلاً من الانتظار والقلق، حيث تحدد لك العلامة الدقيقة الواجب تحصيلها في الاختبار القادم بناءً على علاماتك الحالية في الفروض والتقويم المستمر.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900">
+              1. تحديد الهدف وتنظيم المراجعة وتقليل التوتر
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              ابدأ بتحديد المعدل العام الذي تطمح إليه (مثل <strong>10.00</strong> لضمان النجاح أو <strong>14.00</strong> للوحة الشرف)، ثم أدخل معدل بقية المواد ومجموع معاملاتها إلى جانب علامتي التقويم والفرض للمادة المستهدفة. معرفة الرقم الدقيق المطلوب تجعل مراجعتك أكثر تركيزاً وتمنحك ثقة أكبر وتقلل من توتر فترة الاختبارات.
+            </p>
+          </div>
+
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900">
+              2. فهم حالات النتيجة في الحاسبة
+            </h3>
+            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li>
+                <strong>ممكن تحقيقه (بين 0 و20):</strong> يوضح النقطة الأدنى التي تكفيك على ورقة الاختبار لبلوغ هدفك.
+              </li>
+              <li>
+                <strong>محقق مسبقاً (0 أو أقل):</strong> يعني أن رصيدك في الفروض وبقية المواد يضمن لك المعدل المطلوب.
+              </li>
+              <li>
+                <strong>يتجاوز 20/20:</strong> ينبهك إلى ضرورة توزيع الجهد ورفع علامات مواد أخرى ذات معامل مرتفع لتحقيق الهدف.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="p-4 sm:p-5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 space-y-1.5">
+          <h3 className="text-sm font-black text-amber-950">
+            تنبيه استرشادي هام
+          </h3>
+          <p className="text-xs sm:text-sm text-amber-900 leading-relaxed">
+            النتائج المعروضة في هذه الأداة هي <strong>تقديرات استرشادية</strong> تساعدك على التخطيط والمحاكاة؛ وتبقى الدقة النهائية مرتبطة بسلم التنقيط المعتمد من طرف الأساتذة وبالمعاملات الرسمية المعتمدة لطورك وشعبتك وفق ما يصدر في كشف النقاط الرسمي لمؤسستك.
+          </p>
+        </div>
+      </section>
+
     </div>
   );
 };
