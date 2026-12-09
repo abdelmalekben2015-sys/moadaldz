@@ -59,10 +59,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
 
         {/* العنوان الرئيسي */}
-        <h1 
-          className="text-2xl sm:text-4xl md:text-5xl font-black text-[#FFFFFF] tracking-tight leading-tight md:leading-snug mb-3"
-          style={{ color: '#1a1a22' }}
-        >
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight md:leading-snug mb-3">
           حساب المعدل في الجزائر 2026/2027 – حاسبة LMD والجامعة
         </h1>
 
