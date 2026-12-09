@@ -14,6 +14,7 @@ import { TrimesterCalculator } from './components/TrimesterCalculator';
 import { TargetGradeCalculator } from './components/TargetGradeCalculator';
 import { UniversityCalculator } from './components/UniversityCalculator';
 import { GuideListView, ArticleView } from './components/GuideViews';
+import { FaqPage } from './components/FaqPage';
 import { 
   PrivacyPolicyPage, TermsPage, DisclaimerPage, 
   AboutPage, ContactPage 
@@ -27,9 +28,14 @@ import { ARTICLES_DB } from './data/articlesData';
 import { trackCalculatorEventOnce } from './services/analyticsService';
 import { Sparkles, Calculator, TrendingUp, Award, BookOpen } from 'lucide-react';
 
+const normalizePath = (pathname: string): string => {
+  if (!pathname || pathname === '/') return '/';
+  return pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+};
+
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
-    return window.location.pathname || '/';
+    return normalizePath(window.location.pathname || '/');
   });
 
   // إدارة نتائج التخزين المحلي
@@ -77,23 +83,30 @@ export default function App() {
   // التحكم في التوجيه وسجل المتصفح
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(window.location.pathname || '/');
+      setCurrentPath(normalizePath(window.location.pathname || '/'));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   const navigate = (path: string) => {
-    if (path === '/rattrapage') {
+    const normalized = normalizePath(path);
+    if (normalized === '/rattrapage') {
       trackCalculatorEventOnce('visite_rattrapage', { trigger_source: 'navigation_click' });
-    } else if (path === '/semestre') {
+    } else if (normalized === '/semestre') {
       trackCalculatorEventOnce('visite_semestre', { trigger_source: 'navigation_click' });
-    } else if (path === '/target-grade') {
+    } else if (normalized === '/target-grade') {
       trackCalculatorEventOnce('visite_target_grade', { trigger_source: 'navigation_click' });
     }
-    window.history.pushState({}, '', path);
-    setCurrentPath(path);
+    window.history.pushState({}, '', normalized);
+    setCurrentPath(normalized);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(path);
   };
 
   // تحديث وسوم SEO وعنوان الصفحة ديناميكياً
@@ -123,6 +136,9 @@ export default function App() {
         title = `${art.title} | معدل DZ`;
         desc = art.metaDescription;
       }
+    } else if (currentPath === '/faq') {
+      title = "الأسئلة الشائعة حول حساب المعدلات والاستدراك في الجزائر | معدل DZ";
+      desc = "إجابات واضحة ومباشرة على أكثر الأسئلة شيوعاً حول حساب المعدل الفصلي والسنوي، الامتحان الاستدراكي، ونظام الأرصدة والتعويض الجامعي LMD في الجزائر.";
     } else if (currentPath === '/privacy') {
       title = "سياسة الخصوصية وحماية البيانات | معدل DZ";
       desc = "سياسة الخصوصية وحماية بيانات المستخدمين والحساب المحلي في منصة معدل DZ.";
@@ -138,6 +154,29 @@ export default function App() {
     } else if (currentPath === '/contact') {
       title = "اتصل بفريق معدل DZ — الدعم والملاحظات | معدل DZ";
       desc = "تواصل مع فريق موقع معدل DZ لتقديم الملاحظات والاقتراحات وتحديثات المعاملات.";
+    }
+
+    const isArticleKnown = currentPath.startsWith('/guide/')
+      ? ARTICLES_DB.some(a => a.slug === currentPath.split('/')[2])
+      : false;
+    const isKnownRoute =
+      currentPath === '/' ||
+      currentPath === '/rattrapage' ||
+      currentPath === '/semestre' ||
+      currentPath === '/target-grade' ||
+      currentPath === '/university' ||
+      currentPath === '/guide' ||
+      isArticleKnown ||
+      currentPath === '/faq' ||
+      currentPath === '/privacy' ||
+      currentPath === '/terms' ||
+      currentPath === '/disclaimer' ||
+      currentPath === '/about' ||
+      currentPath === '/contact';
+
+    if (!isKnownRoute) {
+      title = "الصفحة غير موجودة (404) | معدل DZ";
+      desc = "الصفحة المطلوبة غير متوفرة. تصفح حاسبات المعدل والاستدراك والجامعة LMD في موقع معدل DZ.";
     }
 
     document.title = title;
@@ -173,6 +212,22 @@ export default function App() {
       document.head.appendChild(canonicalLink);
     }
     canonicalLink.setAttribute('href', canonicalUrl);
+
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.setAttribute('content', canonicalUrl);
+
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.setAttribute('name', 'robots');
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute('content', isKnownRoute ? 'index, follow' : 'noindex, nofollow');
   }, [currentPath]);
 
   // تصيير المحتوى حسب المسار الحالي
@@ -205,6 +260,9 @@ export default function App() {
       const slug = currentPath.split('/')[2];
       return <ArticleView slug={slug} navigate={navigate} />;
     }
+    if (currentPath === '/faq') {
+      return <FaqPage navigate={navigate} />;
+    }
     if (currentPath === '/privacy') {
       return <PrivacyPolicyPage />;
     }
@@ -229,12 +287,13 @@ export default function App() {
         <p className="text-xs text-slate-500 max-w-sm mx-auto">
           ربما تم كتابة الرابط بشكل غير صحيح. يمكنك العودة إلى إحدى الحاسبات الرئيسية المتاحة.
         </p>
-        <button
-          onClick={() => navigate('/')}
-          className="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs"
+        <a
+          href="/"
+          onClick={(e) => handleLinkClick(e, '/')}
+          className="inline-block px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs"
         >
           العودة للرئيسية
-        </button>
+        </a>
       </div>
     );
   };
@@ -253,39 +312,44 @@ export default function App() {
 
       {/* شريط الأدوات العائم في أسفل الشاشة للهواتف المحمولة */}
       <div className="md:hidden fixed bottom-3 left-3 right-3 z-30 bg-slate-900/95 backdrop-blur text-white p-2 rounded-2xl shadow-xl flex items-center justify-around text-[10px] font-bold border border-slate-800">
-        <button 
-          onClick={() => navigate('/')} 
+        <a 
+          href="/"
+          onClick={(e) => handleLinkClick(e, '/')} 
           className={`flex flex-col items-center gap-0.5 p-1 ${currentPath === '/' ? 'text-emerald-400' : 'text-slate-400'}`}
         >
           <span>الرئيسية</span>
-        </button>
-        <button 
-          onClick={() => navigate('/rattrapage')} 
+        </a>
+        <a 
+          href="/rattrapage"
+          onClick={(e) => handleLinkClick(e, '/rattrapage')} 
           className={`flex flex-col items-center gap-0.5 p-1 ${currentPath === '/rattrapage' ? 'text-amber-400 font-black' : 'text-slate-300'}`}
         >
           <span className="flex items-center gap-1">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span>الاستدراك</span>
           </span>
-        </button>
-        <button 
-          onClick={() => navigate('/semestre')} 
+        </a>
+        <a 
+          href="/semestre"
+          onClick={(e) => handleLinkClick(e, '/semestre')} 
           className={`flex flex-col items-center gap-0.5 p-1 ${currentPath === '/semestre' ? 'text-emerald-400' : 'text-slate-400'}`}
         >
           <span>الفصلي</span>
-        </button>
-        <button 
-          onClick={() => navigate('/target-grade')} 
+        </a>
+        <a 
+          href="/target-grade"
+          onClick={(e) => handleLinkClick(e, '/target-grade')} 
           className={`flex flex-col items-center gap-0.5 p-1 ${currentPath === '/target-grade' ? 'text-emerald-400' : 'text-slate-400'}`}
         >
           <span>الهدف</span>
-        </button>
-        <button 
-          onClick={() => navigate('/university')} 
+        </a>
+        <a 
+          href="/university"
+          onClick={(e) => handleLinkClick(e, '/university')} 
           className={`flex flex-col items-center gap-0.5 p-1 ${currentPath === '/university' ? 'text-emerald-400' : 'text-slate-400'}`}
         >
           <span>الجامعي</span>
-        </button>
+        </a>
       </div>
 
       {/* المحتوى الرئيسي */}

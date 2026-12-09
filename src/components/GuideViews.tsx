@@ -16,6 +16,12 @@ interface GuideListViewProps {
 }
 
 export const GuideListView: React.FC<GuideListViewProps> = ({ navigate }) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(path);
+  };
+
   return (
     <div className="space-y-8 mb-24">
       
@@ -64,21 +70,23 @@ export const GuideListView: React.FC<GuideListViewProps> = ({ navigate }) => {
             </div>
 
             <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-              <button
-                onClick={() => navigate(`/guide/${art.slug}`)}
+              <a
+                href={`/guide/${art.slug}`}
+                onClick={(e) => handleLinkClick(e, `/guide/${art.slug}`)}
                 className="text-xs font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 cursor-pointer"
               >
                 <span>قراءة المقال كاملاً</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              </a>
 
-              <button
-                onClick={() => navigate(art.relatedCalculatorRoute)}
+              <a
+                href={art.relatedCalculatorRoute}
+                onClick={(e) => handleLinkClick(e, art.relatedCalculatorRoute)}
                 className="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <Calculator className="w-3 h-3 text-emerald-700" />
                 <span>الحاسبة المرتبطة</span>
-              </button>
+              </a>
             </div>
           </div>
         ))}
@@ -96,16 +104,23 @@ interface ArticleViewProps {
 export const ArticleView: React.FC<ArticleViewProps> = ({ slug, navigate }) => {
   const article = ARTICLES_DB.find(a => a.slug === slug);
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(path);
+  };
+
   if (!article) {
     return (
       <div className="text-center py-16 space-y-4 mb-24">
         <h1 className="text-xl font-bold text-slate-800">المقال المطلوب غير موجود</h1>
-        <button
-          onClick={() => navigate('/guide')}
-          className="px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer"
+        <a
+          href="/guide"
+          onClick={(e) => handleLinkClick(e, '/guide')}
+          className="inline-block px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer"
         >
           العودة لدليل المقالات
-        </button>
+        </a>
       </div>
     );
   }
@@ -118,9 +133,13 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ slug, navigate }) => {
       {/* الترويسة والمصادر */}
       <div className="border-b border-slate-100 pb-5 space-y-3">
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-          <button onClick={() => navigate('/guide')} className="hover:text-emerald-700 underline font-semibold cursor-pointer">
+          <a
+            href="/guide"
+            onClick={(e) => handleLinkClick(e, '/guide')}
+            className="hover:text-emerald-700 underline font-semibold cursor-pointer"
+          >
             دليل المعدلات
-          </button>
+          </a>
           <span>/</span>
           <span className="text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-bold">{article.category}</span>
           <span>•</span>
@@ -169,13 +188,14 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ slug, navigate }) => {
             </p>
           </div>
 
-          <button
-            onClick={() => navigate(article.relatedCalculatorRoute)}
+          <a
+            href={article.relatedCalculatorRoute}
+            onClick={(e) => handleLinkClick(e, article.relatedCalculatorRoute)}
             className="shrink-0 w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
           >
             <Calculator className="w-4 h-4" />
             <span>{article.ctaLabel || 'افتح الحاسبة المرتبطة الآن'}</span>
-          </button>
+          </a>
         </div>
       </div>
 
@@ -184,26 +204,28 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ slug, navigate }) => {
         <h3 className="text-xs sm:text-sm font-black text-slate-900">أدلة ومقالات تعليمية أخرى في معدل DZ:</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           {relatedArticles.map((rel) => (
-            <button
+            <a
               key={rel.slug}
-              onClick={() => navigate(`/guide/${rel.slug}`)}
-              className="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 text-right transition-colors cursor-pointer space-y-1"
+              href={`/guide/${rel.slug}`}
+              onClick={(e) => handleLinkClick(e, `/guide/${rel.slug}`)}
+              className="block p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 text-right transition-colors cursor-pointer space-y-1"
             >
               <span className="text-[10px] font-bold text-emerald-700 block">{rel.category}</span>
               <span className="text-xs font-bold text-slate-900 line-clamp-2 leading-snug block">{rel.title}</span>
-            </button>
+            </a>
           ))}
         </div>
       </div>
 
       {/* العودة لقائمة الأدلة */}
       <div className="pt-4 border-t border-slate-200 flex items-center justify-between gap-4">
-        <button
-          onClick={() => navigate('/guide')}
+        <a
+          href="/guide"
+          onClick={(e) => handleLinkClick(e, '/guide')}
           className="text-xs text-slate-600 hover:text-emerald-700 font-bold cursor-pointer"
         >
           ← العودة لجميع مقالات الدليل
-        </button>
+        </a>
         <span className="text-[11px] text-slate-400">محتوى تعليمي استرشادي</span>
       </div>
 

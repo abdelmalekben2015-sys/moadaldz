@@ -21,6 +21,12 @@ export const Footer: React.FC<FooterProps> = ({
   openRulesModal,
   openAdminPreviewModal 
 }) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(path);
+  };
+
   return (
     <footer className="bg-slate-900 text-slate-300 mt-20 border-t border-slate-800 text-right">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
@@ -66,25 +72,41 @@ export const Footer: React.FC<FooterProps> = ({
             <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-3">الحاسبات السريعة</h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button onClick={() => navigate('/rattrapage')} className="hover:text-emerald-400 flex items-center gap-1">
+                <a
+                  href="/rattrapage"
+                  onClick={(e) => handleLinkClick(e, '/rattrapage')}
+                  className="hover:text-emerald-400 flex items-center gap-1"
+                >
                   <Sparkles className="w-3 h-3 text-emerald-400" />
                   <span>حاسبة الاستدراك 2026/2027</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => navigate('/semestre')} className="hover:text-emerald-400">
+                <a
+                  href="/semestre"
+                  onClick={(e) => handleLinkClick(e, '/semestre')}
+                  className="hover:text-emerald-400"
+                >
                   حساب المعدل الفصلي بالمعاملات
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => navigate('/target-grade')} className="hover:text-emerald-400">
+                <a
+                  href="/target-grade"
+                  onClick={(e) => handleLinkClick(e, '/target-grade')}
+                  className="hover:text-emerald-400"
+                >
                   ما العلامة التي أحتاجها للنجاح؟
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => navigate('/university')} className="hover:text-emerald-400">
+                <a
+                  href="/university"
+                  onClick={(e) => handleLinkClick(e, '/university')}
+                  className="hover:text-emerald-400"
+                >
                   حاسبة المعدل الجامعي LMD
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -95,18 +117,23 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-2 text-xs">
               {ARTICLES_DB.slice(0, 4).map((art) => (
                 <li key={art.slug}>
-                  <button 
-                    onClick={() => navigate(`/guide/${art.slug}`)} 
+                  <a 
+                    href={`/guide/${art.slug}`}
+                    onClick={(e) => handleLinkClick(e, `/guide/${art.slug}`)} 
                     className="hover:text-emerald-400 line-clamp-1 text-slate-400 hover:underline"
                   >
                     {art.title}
-                  </button>
+                  </a>
                 </li>
               ))}
               <li>
-                <button onClick={() => navigate('/guide')} className="text-emerald-400 font-bold hover:underline">
+                <a
+                  href="/guide"
+                  onClick={(e) => handleLinkClick(e, '/guide')}
+                  className="text-emerald-400 font-bold hover:underline"
+                >
                   جميع الأدلة التعليمية ←
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -115,11 +142,12 @@ export const Footer: React.FC<FooterProps> = ({
           <div>
             <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-3">السياسات والمعلومات</h4>
             <ul className="space-y-2 text-xs">
-              <li><button onClick={() => navigate('/about')} className="hover:text-emerald-400">من نحن</button></li>
-              <li><button onClick={() => navigate('/contact')} className="hover:text-emerald-400">اتصل بنا</button></li>
-              <li><button onClick={() => navigate('/privacy')} className="hover:text-emerald-400">سياسة الخصوصية</button></li>
-              <li><button onClick={() => navigate('/terms')} className="hover:text-emerald-400">شروط الاستخدام</button></li>
-              <li><button onClick={() => navigate('/disclaimer')} className="hover:text-emerald-400">إخلاء المسؤولية المنهجي</button></li>
+              <li><a href="/faq" onClick={(e) => handleLinkClick(e, '/faq')} className="hover:text-emerald-400">الأسئلة الشائعة</a></li>
+              <li><a href="/about" onClick={(e) => handleLinkClick(e, '/about')} className="hover:text-emerald-400">من نحن</a></li>
+              <li><a href="/contact" onClick={(e) => handleLinkClick(e, '/contact')} className="hover:text-emerald-400">اتصل بنا</a></li>
+              <li><a href="/privacy" onClick={(e) => handleLinkClick(e, '/privacy')} className="hover:text-emerald-400">سياسة الخصوصية</a></li>
+              <li><a href="/terms" onClick={(e) => handleLinkClick(e, '/terms')} className="hover:text-emerald-400">شروط الاستخدام</a></li>
+              <li><a href="/disclaimer" onClick={(e) => handleLinkClick(e, '/disclaimer')} className="hover:text-emerald-400">إخلاء المسؤولية المنهجي</a></li>
             </ul>
           </div>
 

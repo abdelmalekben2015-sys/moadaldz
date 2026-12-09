@@ -40,6 +40,12 @@ export const Header: React.FC<HeaderProps> = ({
     setMobileMenuOpen(false);
   };
 
+  const handleNavLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    handleNav(path);
+  };
+
   return (
     <>
       {/* 1. شريط علوي أخضر رفيع يعرض الموسم الدراسي 2026/2027 */}
@@ -72,8 +78,9 @@ export const Header: React.FC<HeaderProps> = ({
           
           {/* الشعار والهوية مطابقة للصورة تماماً */}
           <div className="flex items-center gap-3">
-            <button 
-              onClick={() => handleNav('/')}
+            <a 
+              href="/"
+              onClick={(e) => handleNavLinkClick(e, '/')}
               className="flex items-center gap-2.5 text-right cursor-pointer focus:outline-none group"
               title="معدل DZ — الصفحة الرئيسية"
             >
@@ -91,14 +98,15 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
                 <span className="text-[10px] text-slate-500 font-semibold block">احسب معدلك، اعرف فرصتك، واستعد للنجاح</span>
               </div>
-            </button>
+            </a>
           </div>
 
           {/* روابط التنقل للشاشات الكبيرة كما في الصورة */}
           <nav className="hidden lg:flex items-center gap-2 text-xs">
             {/* الرئيسية - زر داكن */}
-            <button
-              onClick={() => handleNav('/')}
+            <a
+              href="/"
+              onClick={(e) => handleNavLinkClick(e, '/')}
               className={`px-3.5 py-1.5 rounded-lg font-bold text-xs transition-all ${
                 currentPath === '/'
                   ? 'bg-slate-900 text-white shadow-xs'
@@ -106,22 +114,24 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               الرئيسية
-            </button>
+            </a>
 
             {/* حاسبة الاستدراك - زر ذهبي مميز محاط بإطار خفيف */}
-            <button
-              onClick={() => handleNav('/rattrapage')}
+            <a
+              href="/rattrapage"
+              onClick={(e) => handleNavLinkClick(e, '/rattrapage')}
               className={`px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50/80 hover:bg-amber-100 text-amber-900 font-bold text-xs flex items-center gap-1.5 transition-all shadow-2xs ${
                 currentPath === '/rattrapage' ? 'ring-2 ring-amber-400/50' : ''
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>حاسبة الاستدراك</span>
-            </button>
+            </a>
 
             {/* المعدل الفصلي */}
-            <button
-              onClick={() => handleNav('/semestre')}
+            <a
+              href="/semestre"
+              onClick={(e) => handleNavLinkClick(e, '/semestre')}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 currentPath === '/semestre'
                   ? 'text-emerald-700 font-bold bg-emerald-50'
@@ -129,11 +139,12 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               المعدل الفصلي
-            </button>
+            </a>
 
             {/* العلامة المطلوبة */}
-            <button
-              onClick={() => handleNav('/target-grade')}
+            <a
+              href="/target-grade"
+              onClick={(e) => handleNavLinkClick(e, '/target-grade')}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 currentPath === '/target-grade'
                   ? 'text-emerald-700 font-bold bg-emerald-50'
@@ -141,11 +152,12 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               العلامة المطلوبة
-            </button>
+            </a>
 
             {/* الجامعي LMD */}
-            <button
-              onClick={() => handleNav('/university')}
+            <a
+              href="/university"
+              onClick={(e) => handleNavLinkClick(e, '/university')}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 currentPath === '/university'
                   ? 'text-emerald-700 font-bold bg-emerald-50'
@@ -153,11 +165,12 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               الجامعي LMD
-            </button>
+            </a>
 
             {/* دليل القواعد */}
-            <button
-              onClick={() => handleNav('/guide')}
+            <a
+              href="/guide"
+              onClick={(e) => handleNavLinkClick(e, '/guide')}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 currentPath.startsWith('/guide')
                   ? 'text-emerald-700 font-bold bg-emerald-50'
@@ -165,7 +178,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               دليل القواعد
-            </button>
+            </a>
           </nav>
 
           {/* أزرار الإجراءات السريعة (سجل النتائج + قائمة الهاتف) */}
@@ -198,9 +211,10 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="lg:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-5 space-y-2.5 shadow-lg">
             <div className="grid grid-cols-2 gap-2 text-xs font-bold">
               {navLinks.map((item) => (
-                <button
+                <a
                   key={item.path}
-                  onClick={() => handleNav(item.path)}
+                  href={item.path}
+                  onClick={(e) => handleNavLinkClick(e, item.path)}
                   className={`p-3 rounded-2xl flex items-center gap-2 text-right transition-all ${
                     currentPath === item.path
                       ? 'bg-emerald-600 text-white font-bold shadow-xs'
@@ -209,7 +223,7 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   {item.icon}
                   <span className="truncate">{item.label}</span>
-                </button>
+                </a>
               ))}
             </div>
 

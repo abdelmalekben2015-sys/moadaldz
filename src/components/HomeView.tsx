@@ -27,6 +27,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
     setOpenFaqIndex(openFaqIndex === idx ? null : idx);
   };
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(path);
+  };
+
   const faqItems = [
     {
       question: 'كيف يُحسب معدل الاستدراك في التعليم المتوسط والثانوي؟',
@@ -72,44 +78,48 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5 max-w-4xl mx-auto">
           
           {/* 1. حاسبة الاستدراك - البطاقة الذهبية النشطة والبارزة */}
-          <button
-            onClick={() => navigate('/rattrapage')}
+          <a
+            href="/rattrapage"
+            onClick={(e) => handleLinkClick(e, '/rattrapage')}
             className="p-3.5 sm:p-4 rounded-2xl bg-[#f59e0b] hover:bg-[#d97706] text-slate-950 flex flex-col items-center justify-center text-center shadow-lg transition-transform hover:scale-102 active:scale-98 cursor-pointer"
           >
             <Sparkles className="w-5 h-5 text-slate-950 mb-1.5" />
             <span className="font-bold text-xs sm:text-sm">حاسبة الاستدراك</span>
             <span className="text-[10px] sm:text-[11px] font-semibold text-slate-900/80">الأكثر طلباً</span>
-          </button>
+          </a>
 
           {/* 2. المعدل الفصلي */}
-          <button
-            onClick={() => navigate('/semestre')}
+          <a
+            href="/semestre"
+            onClick={(e) => handleLinkClick(e, '/semestre')}
             className="p-3.5 sm:p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-[#FFFFFF] flex flex-col items-center justify-center text-center backdrop-blur-xs transition-transform hover:scale-102 active:scale-98 cursor-pointer"
           >
             <Calculator className="w-5 h-5 text-[#FEF08A] mb-1.5" />
             <span className="font-bold text-xs sm:text-sm text-[#FFFFFF]">المعدل الفصلي</span>
             <span className="text-[10px] sm:text-[11px] font-medium text-[#FEF08A]">متوسط وثانوي</span>
-          </button>
+          </a>
 
           {/* 3. كم أحتاج للنجاح؟ */}
-          <button
-            onClick={() => navigate('/target-grade')}
+          <a
+            href="/target-grade"
+            onClick={(e) => handleLinkClick(e, '/target-grade')}
             className="p-3.5 sm:p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-[#FFFFFF] flex flex-col items-center justify-center text-center backdrop-blur-xs transition-transform hover:scale-102 active:scale-98 cursor-pointer"
           >
             <TrendingUp className="w-5 h-5 text-[#FEF08A] mb-1.5" />
             <span className="font-bold text-xs sm:text-sm text-[#FFFFFF]">كم أحتاج للنجاح؟</span>
             <span className="text-[10px] sm:text-[11px] font-medium text-[#FEF08A]">حاسبة الأهداف</span>
-          </button>
+          </a>
 
           {/* 4. الحاسبة الجامعية */}
-          <button
-            onClick={() => navigate('/university')}
+          <a
+            href="/university"
+            onClick={(e) => handleLinkClick(e, '/university')}
             className="p-3.5 sm:p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-[#FFFFFF] flex flex-col items-center justify-center text-center backdrop-blur-xs transition-transform hover:scale-102 active:scale-98 cursor-pointer"
           >
             <Award className="w-5 h-5 text-[#FEF08A] mb-1.5" />
             <span className="font-bold text-xs sm:text-sm text-[#FFFFFF]">الحاسبة الجامعية</span>
             <span className="text-[10px] sm:text-[11px] font-medium text-[#FEF08A]">نظام LMD</span>
-          </button>
+          </a>
 
         </div>
       </section>
@@ -133,13 +143,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           <div className="shrink-0">
-            <button
-              onClick={() => navigate('/rattrapage')}
+            <a
+              href="/rattrapage"
+              onClick={(e) => handleLinkClick(e, '/rattrapage')}
               className="w-full md:w-auto px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-all hover:scale-102 active:scale-98 flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>ابدأ محاكاة الاستدراك الآن</span>
               <ArrowLeft className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -234,6 +245,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
             );
           })}
         </div>
+
+        <div className="text-center pt-1">
+          <a
+            href="/faq"
+            onClick={(e) => handleLinkClick(e, '/faq')}
+            className="text-xs font-bold text-emerald-700 hover:text-emerald-900 underline"
+          >
+            تصفح جميع الأسئلة الشائعة ←
+          </a>
+        </div>
       </section>
 
       {/* روابط الشفافية وفحص المحرك في أسفل الصفحة */}
@@ -269,10 +290,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <a
             href="/university"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate('/university');
-            }}
+            onClick={(e) => handleLinkClick(e, '/university')}
             className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs transition-all inline-flex items-center gap-2"
           >
             <Award className="w-4 h-4 text-amber-400" />
@@ -281,10 +299,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </a>
           <a
             href="/semestre"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate('/semestre');
-            }}
+            onClick={(e) => handleLinkClick(e, '/semestre')}
             className="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-xs transition-colors inline-flex items-center gap-2"
           >
             <Calculator className="w-4 h-4 text-emerald-700" />

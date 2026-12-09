@@ -609,39 +609,55 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({ onSa
               أدوات وشروحات ذات صلة في معدل DZ:
             </h3>
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => navigate('/guide/calcul-moyenne-universitaire-lmd')}
+              <a
+                href="/guide/calcul-moyenne-universitaire-lmd"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigate('/guide/calcul-moyenne-universitaire-lmd');
+                }}
                 className="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
                 <span>دليل نظام LMD والتعويض السداسي</span>
                 <ArrowLeft className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/rattrapage')}
+              </a>
+              <a
+                href="/rattrapage"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigate('/rattrapage');
+                }}
                 className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                 <span>حاسبة الاستدراك للمتوسط والثانوي</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/semestre')}
+              </a>
+              <a
+                href="/semestre"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigate('/semestre');
+                }}
                 className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Calculator className="w-3.5 h-3.5 text-slate-700" />
                 <span>حاسبة المعدل الفصلي</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/target-grade')}
+              </a>
+              <a
+                href="/target-grade"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigate('/target-grade');
+                }}
                 className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <TrendingUp className="w-3.5 h-3.5 text-slate-700" />
                 <span>العلامة المطلوبة للنجاح</span>
-              </button>
+              </a>
             </div>
           </div>
         )}
