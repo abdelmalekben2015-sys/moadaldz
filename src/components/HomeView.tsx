@@ -63,8 +63,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           className="text-2xl sm:text-4xl md:text-5xl font-black text-[#FFFFFF] tracking-tight leading-tight md:leading-snug mb-3"
           style={{ color: '#1a1a22' }}
         >
-          حاسبة المعدل الفصلي والسنوي<br />
-          والاستدراك في الجزائر
+          حساب المعدل في الجزائر 2026/2027 – حاسبة LMD والجامعة
         </h1>
 
         {/* الفقرة الوصفية */}
@@ -258,6 +257,44 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <span>تشغيل فاحص المحرك الحسابي</span>
         </button>
       </div>
+
+      {/* 5. قسم SEO مخصص لتخصص ST 2026 فوق التذييل مباشرة */}
+      <section className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 md:p-8 shadow-xs space-y-4 text-right mb-16 md:mb-0">
+        <div className="space-y-2">
+          <h2 className="text-base sm:text-lg md:text-xl font-black text-slate-900">
+            حساب معدل الجامعة ST 2026 (علوم وتكنولوجيا LMD)
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-4xl">
+            توفّر منصتنا أداة متكاملة لـ حساب المعدل الجزائر لطلبة التعليم العالي، بما في ذلك حساب معدل الجامعة ST 2026 لتخصص علوم وتكنولوجيا للسنة الأولى والثانية وفق نظام LMD. يمكنك حساب المعدل الفصلي والسنوي عبر دمج نقاط الأعمال الموجهة والتطبيقية (TD/TP) مع علامة الامتحان حسب معاملات كل مقياس وأرصدته.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="/university"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/university');
+            }}
+            className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs transition-all inline-flex items-center gap-2"
+          >
+            <Award className="w-4 h-4 text-amber-400" />
+            <span>الانتقال إلى حاسبة الجامعة LMD</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="/semestre"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/semestre');
+            }}
+            className="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-xs transition-colors inline-flex items-center gap-2"
+          >
+            <Calculator className="w-4 h-4 text-emerald-700" />
+            <span>الحساب الفصلي بالمعاملات</span>
+          </a>
+        </div>
+      </section>
 
     </div>
   );

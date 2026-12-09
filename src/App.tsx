@@ -24,6 +24,7 @@ import { RuleRegistryModal } from './components/RuleRegistryModal';
 import { AdminPreviewModal } from './components/AdminPreviewModal';
 import { SavedResult } from './types';
 import { ARTICLES_DB } from './data/articlesData';
+import { trackCalculatorEventOnce } from './services/analyticsService';
 import { Sparkles, Calculator, TrendingUp, Award, BookOpen } from 'lucide-react';
 
 export default function App() {
@@ -83,6 +84,13 @@ export default function App() {
   }, []);
 
   const navigate = (path: string) => {
+    if (path === '/rattrapage') {
+      trackCalculatorEventOnce('visite_rattrapage', { trigger_source: 'navigation_click' });
+    } else if (path === '/semestre') {
+      trackCalculatorEventOnce('visite_semestre', { trigger_source: 'navigation_click' });
+    } else if (path === '/target-grade') {
+      trackCalculatorEventOnce('visite_target_grade', { trigger_source: 'navigation_click' });
+    }
     window.history.pushState({}, '', path);
     setCurrentPath(path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -90,8 +98,8 @@ export default function App() {
 
   // تحديث وسوم SEO وعنوان الصفحة ديناميكياً
   useEffect(() => {
-    let title = "حاسبة المعدل والاستدراك في الجزائر 2026/2027 | معدل DZ";
-    let desc = "منصة استرشادية لحساب المعدل الفصلي والسنوي ومعدل الاستدراك في الجزائر للطور الابتدائي والمتوسط والثانوي والجامعي LMD بالمعاملات الدراسية.";
+    let title = "حساب المعدل الجزائر 2026/2027 | حاسبة الجامعة LMD والاستدراك";
+    let desc = "احسب معدلك الفصلي والسنوي في الجزائر بدقة وفق نظام LMD 2026/2027. حاسبة مجانية لمعدل الجامعة، الاستدراك، ومعرفة النقطة المطلوبة للنجاح.";
 
     if (currentPath === '/rattrapage') {
       title = "حاسبة معدل الاستدراك للمتوسط والثانوي 2026/2027 | معدل DZ";

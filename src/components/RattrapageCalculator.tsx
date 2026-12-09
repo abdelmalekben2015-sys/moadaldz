@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { ALL_CURRICULA } from '../data/curriculumData';
 import { CalculationService } from '../services/calculationService';
+import { trackCalculatorEventOnce } from '../services/analyticsService';
 import { LevelCurriculum, SavedResult } from '../types';
 
 interface SubjectSimItem {
@@ -70,6 +71,7 @@ export const RattrapageCalculator: React.FC<RattrapageCalculatorProps> = ({ onSa
 
   // تحديث العلامة الأصلية لمادة
   const updateOriginalMark = (id: string, val: number) => {
+    trackCalculatorEventOnce('visite_rattrapage', { trigger_source: 'original_mark_input' });
     const clamped = Math.max(0, Math.min(20, isNaN(val) ? 0 : val));
     setSubjectsState(prev => prev.map(s => {
       if (s.id === id) {
@@ -86,6 +88,7 @@ export const RattrapageCalculator: React.FC<RattrapageCalculatorProps> = ({ onSa
 
   // تحديث علامة الاستدراك لمادة
   const updateRattrapageMark = (id: string, val: number) => {
+    trackCalculatorEventOnce('visite_rattrapage', { trigger_source: 'rattrapage_mark_input' });
     const clamped = Math.max(0, Math.min(20, isNaN(val) ? 0 : val));
     setSubjectsState(prev => prev.map(s => {
       if (s.id === id) {
@@ -97,6 +100,7 @@ export const RattrapageCalculator: React.FC<RattrapageCalculatorProps> = ({ onSa
 
   // تحديث معامل مادة يدوياً
   const updateSubjectCoef = (id: string, val: number) => {
+    trackCalculatorEventOnce('visite_rattrapage', { trigger_source: 'coef_input' });
     const clamped = Math.max(1, Math.min(10, isNaN(val) ? 1 : val));
     setSubjectsState(prev => prev.map(s => s.id === id ? { ...s, coef: clamped } : s));
   };
@@ -132,6 +136,7 @@ export const RattrapageCalculator: React.FC<RattrapageCalculatorProps> = ({ onSa
 
   // تطبيق سيناريوهات سريعة
   const applyQuickScenario = (scenario: 'target10' | 'realisticBoost' | 'reset') => {
+    trackCalculatorEventOnce('visite_rattrapage', { trigger_source: `scenario_${scenario}` });
     setSubjectsState(prev => prev.map(s => {
       if (scenario === 'reset') {
         return { ...s, rattrapageMark: s.originalMark };
@@ -149,6 +154,7 @@ export const RattrapageCalculator: React.FC<RattrapageCalculatorProps> = ({ onSa
 
   // نسخ ملخص النتيجة
   const handleCopySummary = () => {
+    trackCalculatorEventOnce('visite_rattrapage', { trigger_source: 'copy_summary' });
     const text = `📊 نتيجتي في حاسبة الاستدراك عبر منصة «معدل DZ»:\n` +
       `المستوى: ${currentCurriculum.name}\n` +
       `المعدل السنوي قبل الاستدراك: ${calculationResults.originalAverage}/20\n` +
@@ -164,6 +170,7 @@ export const RattrapageCalculator: React.FC<RattrapageCalculatorProps> = ({ onSa
 
   // حفظ النتيجة في التخزين المحلي
   const handleSave = () => {
+    trackCalculatorEventOnce('visite_rattrapage', { trigger_source: 'save_result' });
     const item: SavedResult = {
       id: 'rat_' + Date.now(),
       title: `استدراك — ${currentCurriculum.name}`,
@@ -217,7 +224,10 @@ export const RattrapageCalculator: React.FC<RattrapageCalculatorProps> = ({ onSa
             </label>
             <select
               value={selectedCurriculumId}
-              onChange={(e) => setSelectedCurriculumId(e.target.value)}
+              onChange={(e) => {
+                trackCalculatorEventOnce('visite_rattrapage', { trigger_source: 'curriculum_select' });
+                setSelectedCurriculumId(e.target.value);
+              }}
               className="bg-white/10 hover:bg-white/20 text-white font-bold text-xs p-3 rounded-2xl border border-white/20 focus:outline-none focus:ring-2 focus:ring-amber-400 backdrop-blur-xs"
             >
               {availableCurricula.map((curr) => (

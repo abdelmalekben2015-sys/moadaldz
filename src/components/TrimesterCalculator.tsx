@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { ALL_CURRICULA } from '../data/curriculumData';
 import { CalculationService } from '../services/calculationService';
+import { trackCalculatorEventOnce } from '../services/analyticsService';
 import { LevelCurriculum, SavedResult, SubjectRule } from '../types';
 
 interface TrimesterCalculatorProps {
@@ -37,6 +38,7 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
 
   // تحديث علامات مادة معينة
   const updateSubjectField = (id: string, field: keyof SubjectRule, val: any) => {
+    trackCalculatorEventOnce('visite_semestre', { trigger_source: 'grade_input' });
     setSubjectsState(prev => prev.map(s => {
       if (s.id === id) {
         return { ...s, [field]: val };
@@ -47,6 +49,7 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
 
   // إضافة مادة اختيارية إضافية (أمازيغية، لغة ثالثة، إلخ)
   const addCustomSubject = () => {
+    trackCalculatorEventOnce('visite_semestre', { trigger_source: 'add_subject' });
     const newSub: SubjectRule = {
       id: 'custom_' + Date.now(),
       name: 'مادة اختيارية إضافية',
@@ -61,6 +64,7 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
 
   // حذف مادة
   const removeSubject = (id: string) => {
+    trackCalculatorEventOnce('visite_semestre', { trigger_source: 'remove_subject' });
     setSubjectsState(prev => prev.filter(s => s.id !== id));
   };
 
@@ -82,6 +86,7 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
 
   // نسخ ملخص النتيجة
   const handleCopySummary = () => {
+    trackCalculatorEventOnce('visite_semestre', { trigger_source: 'copy_summary' });
     const text = `📋 نتيجتي في الفصل الدراسي (${selectedTrimester}) — منصة «معدل DZ»:\n` +
       `المستوى: ${currentCurriculum.name}\n` +
       `المعدل الفصلي: ${calculationResults.average} / 20\n` +
@@ -97,6 +102,7 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
 
   // حفظ النتيجة
   const handleSave = () => {
+    trackCalculatorEventOnce('visite_semestre', { trigger_source: 'save_result' });
     const item: SavedResult = {
       id: 'tri_' + Date.now(),
       title: `${currentCurriculum.name} — ${selectedTrimester === 'T1' ? 'الفصل 1' : selectedTrimester === 'T2' ? 'الفصل 2' : 'الفصل 3'}`,
@@ -145,7 +151,10 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
           {/* تبويبات الفصول الثلاثة */}
           <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl self-start md:self-auto">
             <button
-              onClick={() => setSelectedTrimester('T1')}
+              onClick={() => {
+                trackCalculatorEventOnce('visite_semestre', { trigger_source: 'trimester_tab' });
+                setSelectedTrimester('T1');
+              }}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 selectedTrimester === 'T1' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-600'
               }`}
@@ -153,7 +162,10 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
               الفصل الأول
             </button>
             <button
-              onClick={() => setSelectedTrimester('T2')}
+              onClick={() => {
+                trackCalculatorEventOnce('visite_semestre', { trigger_source: 'trimester_tab' });
+                setSelectedTrimester('T2');
+              }}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 selectedTrimester === 'T2' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-600'
               }`}
@@ -161,7 +173,10 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
               الفصل الثاني
             </button>
             <button
-              onClick={() => setSelectedTrimester('T3')}
+              onClick={() => {
+                trackCalculatorEventOnce('visite_semestre', { trigger_source: 'trimester_tab' });
+                setSelectedTrimester('T3');
+              }}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 selectedTrimester === 'T3' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-600'
               }`}
@@ -177,7 +192,10 @@ export const TrimesterCalculator: React.FC<TrimesterCalculatorProps> = ({ onSave
             <label className="block text-xs font-bold text-slate-700 mb-1">المستوى والشعبة الدراسية:</label>
             <select
               value={selectedCurriculumId}
-              onChange={(e) => setSelectedCurriculumId(e.target.value)}
+              onChange={(e) => {
+                trackCalculatorEventOnce('visite_semestre', { trigger_source: 'curriculum_select' });
+                setSelectedCurriculumId(e.target.value);
+              }}
               className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
               {ALL_CURRICULA.map((c) => (

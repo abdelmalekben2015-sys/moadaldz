@@ -10,6 +10,7 @@ import {
   HelpCircle, Sparkles, ArrowRight, ShieldCheck, Compass
 } from 'lucide-react';
 import { CalculationService } from '../services/calculationService';
+import { trackCalculatorEventOnce } from '../services/analyticsService';
 
 export const TargetGradeCalculator: React.FC = () => {
   const [targetAverage, setTargetAverage] = useState<number>(10.0);
@@ -75,7 +76,10 @@ export const TargetGradeCalculator: React.FC = () => {
                 max="19"
                 step="0.25"
                 value={targetAverage}
-                onChange={(e) => setTargetAverage(parseFloat(e.target.value))}
+                onChange={(e) => {
+                  trackCalculatorEventOnce('visite_target_grade', { trigger_source: 'target_slider' });
+                  setTargetAverage(parseFloat(e.target.value));
+                }}
                 className="w-full accent-amber-600 cursor-pointer"
               />
               <div className="flex items-center gap-1 shrink-0">
@@ -85,7 +89,10 @@ export const TargetGradeCalculator: React.FC = () => {
                   max="20"
                   step="0.1"
                   value={targetAverage}
-                  onChange={(e) => setTargetAverage(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => {
+                    trackCalculatorEventOnce('visite_target_grade', { trigger_source: 'target_input' });
+                    setTargetAverage(parseFloat(e.target.value) || 0);
+                  }}
                   className="w-16 p-2 text-center font-black text-sm border border-slate-300 rounded-xl bg-slate-50 text-amber-700"
                 />
                 <span className="text-xs text-slate-400">/ 20</span>
@@ -99,7 +106,10 @@ export const TargetGradeCalculator: React.FC = () => {
               <input
                 type="text"
                 value={targetSubjectName}
-                onChange={(e) => setTargetSubjectName(e.target.value)}
+                onChange={(e) => {
+                  trackCalculatorEventOnce('visite_target_grade', { trigger_source: 'subject_name_input' });
+                  setTargetSubjectName(e.target.value);
+                }}
                 className="w-full p-2.5 text-xs font-bold text-slate-900 bg-white border border-slate-300 rounded-xl focus:border-emerald-500"
               />
             </div>
@@ -110,7 +120,10 @@ export const TargetGradeCalculator: React.FC = () => {
                 min="1"
                 max="10"
                 value={targetSubjectCoef}
-                onChange={(e) => setTargetSubjectCoef(parseFloat(e.target.value) || 1)}
+                onChange={(e) => {
+                  trackCalculatorEventOnce('visite_target_grade', { trigger_source: 'subject_coef_input' });
+                  setTargetSubjectCoef(parseFloat(e.target.value) || 1);
+                }}
                 className="w-full p-2.5 text-xs font-bold text-slate-900 bg-white border border-slate-300 rounded-xl focus:border-emerald-500"
               />
             </div>
@@ -125,7 +138,10 @@ export const TargetGradeCalculator: React.FC = () => {
                 max="20"
                 step="0.1"
                 value={currentAverageExcluding}
-                onChange={(e) => setCurrentAverageExcluding(parseFloat(e.target.value) || 0)}
+                onChange={(e) => {
+                  trackCalculatorEventOnce('visite_target_grade', { trigger_source: 'other_average_input' });
+                  setCurrentAverageExcluding(parseFloat(e.target.value) || 0);
+                }}
                 className="w-full p-2.5 text-xs font-bold text-slate-900 bg-white border border-slate-300 rounded-xl focus:border-emerald-500"
               />
             </div>
@@ -136,7 +152,10 @@ export const TargetGradeCalculator: React.FC = () => {
                 min="1"
                 max="30"
                 value={sumCoefsOther}
-                onChange={(e) => setSumCoefsOther(parseFloat(e.target.value) || 1)}
+                onChange={(e) => {
+                  trackCalculatorEventOnce('visite_target_grade', { trigger_source: 'other_coefs_input' });
+                  setSumCoefsOther(parseFloat(e.target.value) || 1);
+                }}
                 className="w-full p-2.5 text-xs font-bold text-slate-900 bg-white border border-slate-300 rounded-xl focus:border-emerald-500"
               />
             </div>
@@ -154,7 +173,10 @@ export const TargetGradeCalculator: React.FC = () => {
                   max="20"
                   step="0.25"
                   value={assessmentMark}
-                  onChange={(e) => setAssessmentMark(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => {
+                    trackCalculatorEventOnce('visite_target_grade', { trigger_source: 'assessment_input' });
+                    setAssessmentMark(parseFloat(e.target.value) || 0);
+                  }}
                   className="w-full p-2 text-xs font-bold text-slate-900 bg-white border border-slate-300 rounded-xl focus:border-emerald-500"
                 />
               </div>
@@ -167,7 +189,10 @@ export const TargetGradeCalculator: React.FC = () => {
                   max="20"
                   step="0.25"
                   value={testMark}
-                  onChange={(e) => setTestMark(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => {
+                    trackCalculatorEventOnce('visite_target_grade', { trigger_source: 'test_input' });
+                    setTestMark(parseFloat(e.target.value) || 0);
+                  }}
                   className="w-full p-2 text-xs font-bold text-slate-900 bg-white border border-slate-300 rounded-xl focus:border-emerald-500"
                 />
               </div>
