@@ -13,6 +13,7 @@ import { RattrapageCalculator } from './components/RattrapageCalculator';
 import { TrimesterCalculator } from './components/TrimesterCalculator';
 import { TargetGradeCalculator } from './components/TargetGradeCalculator';
 import { UniversityCalculator } from './components/UniversityCalculator';
+import { BacCalculator } from './components/BacCalculator';
 import { GuideListView, ArticleView } from './components/GuideViews';
 import { FaqPage } from './components/FaqPage';
 import { 
@@ -126,6 +127,9 @@ export default function App() {
     } else if (currentPath === '/university') {
       title = "حاسبة المعدل الجامعي LMD الجزائر 2026 (L1 MI و L1 ST) | معدل DZ";
       desc = "حاسبة معدل الجامعة LMD الجزائر لحساب معدل السداسي الجامعي 2026 لتخصصي L1 ST و L1 MI مع الأرصدة (30 رصيداً)، التعويض التلقائي ومحاكاة الاستدراك.";
+    } else if (currentPath === '/bac') {
+      title = "حاسبة معدل البكالوريا 2026/2027 لجميع الشعب في الجزائر - معدل DZ";
+      desc = "احسب معدل البكالوريا 2026/2027 في الجزائر بدقة لجميع الشعب السبع بالمعاملات الرسمية، مع دعم الإعفاء من التربية البدنية ونقاط اللغة الأمازيغية الاختيارية.";
     } else if (currentPath === '/guide') {
       title = "أدلة حساب المعدلات والاستدراك ونظام LMD في الجزائر | معدل DZ";
       desc = "شروحات وأدلة تعليمية استرشادية حول طرق حساب المعدل الفصلي والسنوي، الامتحان الاستدراكي، ونظام الأرصدة والتعويض الجامعي LMD في الجزائر.";
@@ -165,6 +169,7 @@ export default function App() {
       currentPath === '/semestre' ||
       currentPath === '/target-grade' ||
       currentPath === '/university' ||
+      currentPath === '/bac' ||
       currentPath === '/guide' ||
       isArticleKnown ||
       currentPath === '/faq' ||
@@ -200,7 +205,9 @@ export default function App() {
         'content',
         currentPath === '/university'
           ? 'حساب معدل الجامعة ST 2026, حساب معدل L1 ST, حساب معدل L1 MI, حساب معدل السداسي الجامعي, حاسبة معدل الجامعة LMD الجزائر, نظام LMD, الأرصدة 30, التعويض الجامعي'
-          : 'حساب معدل الاستدراك, معدل DZ, حساب المعدل الفصلي, حاسبة الاستدراك الجزائر, معدل البيام BEM, معدل البكالوريا BAC, حاسبة المعدل الجامعي LMD, حساب المعدل بالمعاملات'
+          : currentPath === '/bac'
+            ? 'حاسبة معدل البكالوريا 2026, حساب معدل البكالوريا الجزائر, معاملات البكالوريا جميع الشعب, معدل البكالوريا علوم تجريبية, تقني رياضي, تسيير واقتصاد, آداب وفلسفة, لغات أجنبية, الفنون'
+            : 'حساب معدل الاستدراك, معدل DZ, حساب المعدل الفصلي, حاسبة الاستدراك الجزائر, معدل البيام BEM, معدل البكالوريا BAC, حاسبة المعدل الجامعي LMD, حساب المعدل بالمعاملات'
       );
     }
 
@@ -252,6 +259,9 @@ export default function App() {
     }
     if (currentPath === '/university') {
       return <UniversityCalculator onSaveResult={handleSaveResult} navigate={navigate} />;
+    }
+    if (currentPath === '/bac') {
+      return <BacCalculator onSaveResult={handleSaveResult} navigate={navigate} />;
     }
     if (currentPath === '/guide') {
       return <GuideListView navigate={navigate} />;

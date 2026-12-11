@@ -83,7 +83,7 @@ export interface SavedResult {
   totalWeightedPoints: number;
   totalCoef: number;
   isPassed: boolean;
-  type: 'trimester' | 'annual' | 'rattrapage' | 'university';
+  type: 'trimester' | 'annual' | 'rattrapage' | 'university' | 'bac';
   subjectsSnapshot: Array<{
     name: string;
     coef: number;

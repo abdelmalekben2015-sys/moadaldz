@@ -29,6 +29,7 @@ export const Header: React.FC<HeaderProps> = ({
   const navLinks = [
     { label: 'الرئيسية', path: '/', icon: <GraduationCap className="w-4 h-4 text-emerald-600" /> },
     { label: 'حاسبة الاستدراك', path: '/rattrapage', icon: <Sparkles className="w-4 h-4 text-amber-500" />, badge: 'الأهم' },
+    { label: 'معدل البكالوريا', path: '/bac', icon: <Award className="w-4 h-4 text-emerald-600" /> },
     { label: 'المعدل الفصلي', path: '/semestre', icon: <Calculator className="w-4 h-4 text-blue-600" /> },
     { label: 'العلامة المطلوبة للنجاح', path: '/target-grade', icon: <TrendingUp className="w-4 h-4 text-amber-600" /> },
     { label: 'المعدل الجامعي LMD', path: '/university', icon: <Award className="w-4 h-4 text-indigo-600" /> },
@@ -102,12 +103,12 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* روابط التنقل للشاشات الكبيرة كما في الصورة */}
-          <nav className="hidden lg:flex items-center gap-2 text-xs">
+          <nav className="hidden lg:flex items-center gap-1.5 text-xs">
             {/* الرئيسية - زر داكن */}
             <a
               href="/"
               onClick={(e) => handleNavLinkClick(e, '/')}
-              className={`px-3.5 py-1.5 rounded-lg font-bold text-xs transition-all ${
+              className={`px-3 py-1.5 rounded-lg font-bold text-xs whitespace-nowrap shrink-0 transition-all ${
                 currentPath === '/'
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-700 hover:text-slate-950 hover:bg-slate-50'
@@ -120,7 +121,7 @@ export const Header: React.FC<HeaderProps> = ({
             <a
               href="/rattrapage"
               onClick={(e) => handleNavLinkClick(e, '/rattrapage')}
-              className={`px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50/80 hover:bg-amber-100 text-amber-900 font-bold text-xs flex items-center gap-1.5 transition-all shadow-2xs ${
+              className={`px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50/80 hover:bg-amber-100 text-amber-900 font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all shadow-2xs ${
                 currentPath === '/rattrapage' ? 'ring-2 ring-amber-400/50' : ''
               }`}
             >
@@ -128,11 +129,24 @@ export const Header: React.FC<HeaderProps> = ({
               <span>حاسبة الاستدراك</span>
             </a>
 
+            {/* معدل البكالوريا */}
+            <a
+              href="/bac"
+              onClick={(e) => handleNavLinkClick(e, '/bac')}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
+                currentPath === '/bac'
+                  ? 'text-emerald-700 font-bold bg-emerald-50'
+                  : 'text-slate-600 hover:text-emerald-700'
+              }`}
+            >
+              معدل البكالوريا
+            </a>
+
             {/* المعدل الفصلي */}
             <a
               href="/semestre"
               onClick={(e) => handleNavLinkClick(e, '/semestre')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                 currentPath === '/semestre'
                   ? 'text-emerald-700 font-bold bg-emerald-50'
                   : 'text-slate-600 hover:text-emerald-700'
@@ -145,7 +159,7 @@ export const Header: React.FC<HeaderProps> = ({
             <a
               href="/target-grade"
               onClick={(e) => handleNavLinkClick(e, '/target-grade')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                 currentPath === '/target-grade'
                   ? 'text-emerald-700 font-bold bg-emerald-50'
                   : 'text-slate-600 hover:text-emerald-700'
@@ -158,7 +172,7 @@ export const Header: React.FC<HeaderProps> = ({
             <a
               href="/university"
               onClick={(e) => handleNavLinkClick(e, '/university')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                 currentPath === '/university'
                   ? 'text-emerald-700 font-bold bg-emerald-50'
                   : 'text-slate-600 hover:text-emerald-700'
@@ -171,7 +185,7 @@ export const Header: React.FC<HeaderProps> = ({
             <a
               href="/guide"
               onClick={(e) => handleNavLinkClick(e, '/guide')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                 currentPath.startsWith('/guide')
                   ? 'text-emerald-700 font-bold bg-emerald-50'
                   : 'text-slate-600 hover:text-emerald-700'

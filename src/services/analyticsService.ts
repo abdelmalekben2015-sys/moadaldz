@@ -38,3 +38,24 @@ export function trackCalculatorEventOnce(
     sentEventsThisSession.add(eventName);
   }
 }
+
+const sentBacStreamsThisSession = new Set<string>();
+
+/**
+ * يسجل حدث حساب معدل البكالوريا في GA4 بأمان عند تفاعل المستخدم مع الحاسبة مع تمرير اسم الشعبة.
+ */
+export function trackBacCalculationEvent(streamId: string, streamName: string): void {
+  if (sentBacStreamsThisSession.has(streamId)) {
+    return;
+  }
+
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', 'calcul_bac_moyenne', {
+      event_category: 'calculator_usage',
+      stream_id: streamId,
+      stream_name: streamName
+    });
+    sentBacStreamsThisSession.add(streamId);
+  }
+}
+

@@ -74,8 +74,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
           معدل DZ هي المنصة الرقمية الأكثر دقة لمساعدة التلاميذ في الأطوار المتوسطة، الثانوية والجامعية على محاكاة معدلات الفصول، حساب علامات الاستدراك (Rattrapage)، وتحديد النقاط الضرورية للنجاح.
         </p>
 
-        {/* 4 بطاقات خدمات مدمجة في أسفل قسم Hero تماماً كما في الصورة المرفقة */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5 max-w-4xl mx-auto">
+        {/* بطاقات الخدمات المدمجة في أسفل قسم Hero */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5 max-w-5xl mx-auto">
           
           {/* 1. حاسبة الاستدراك - البطاقة الذهبية النشطة والبارزة */}
           <a
@@ -88,7 +88,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <span className="text-[10px] sm:text-[11px] font-semibold text-slate-900/80">الأكثر طلباً</span>
           </a>
 
-          {/* 2. المعدل الفصلي */}
+          {/* 2. حاسبة معدل البكالوريا */}
+          <a
+            href="/bac"
+            onClick={(e) => handleLinkClick(e, '/bac')}
+            className="p-3.5 sm:p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-[#FFFFFF] flex flex-col items-center justify-center text-center backdrop-blur-xs transition-transform hover:scale-102 active:scale-98 cursor-pointer"
+          >
+            <Award className="w-5 h-5 text-[#FEF08A] mb-1.5" />
+            <span className="font-bold text-xs sm:text-sm text-[#FFFFFF]">حاسبة البكالوريا</span>
+            <span className="text-[10px] sm:text-[11px] font-medium text-[#FEF08A]">الشعب السبع 2026</span>
+          </a>
+
+          {/* 3. المعدل الفصلي */}
           <a
             href="/semestre"
             onClick={(e) => handleLinkClick(e, '/semestre')}
@@ -99,7 +110,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <span className="text-[10px] sm:text-[11px] font-medium text-[#FEF08A]">متوسط وثانوي</span>
           </a>
 
-          {/* 3. كم أحتاج للنجاح؟ */}
+          {/* 4. كم أحتاج للنجاح؟ */}
           <a
             href="/target-grade"
             onClick={(e) => handleLinkClick(e, '/target-grade')}
@@ -110,11 +121,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <span className="text-[10px] sm:text-[11px] font-medium text-[#FEF08A]">حاسبة الأهداف</span>
           </a>
 
-          {/* 4. الحاسبة الجامعية */}
+          {/* 5. الحاسبة الجامعية */}
           <a
             href="/university"
             onClick={(e) => handleLinkClick(e, '/university')}
-            className="p-3.5 sm:p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-[#FFFFFF] flex flex-col items-center justify-center text-center backdrop-blur-xs transition-transform hover:scale-102 active:scale-98 cursor-pointer"
+            className="col-span-2 sm:col-span-1 p-3.5 sm:p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-[#FFFFFF] flex flex-col items-center justify-center text-center backdrop-blur-xs transition-transform hover:scale-102 active:scale-98 cursor-pointer"
           >
             <Award className="w-5 h-5 text-[#FEF08A] mb-1.5" />
             <span className="font-bold text-xs sm:text-sm text-[#FFFFFF]">الحاسبة الجامعية</span>
@@ -205,6 +216,36 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </p>
           </div>
 
+        </div>
+
+        {/* روابط حاسبات المتوسط والثانوي والبكالوريا */}
+        <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
+          <span className="text-xs font-bold text-slate-700 ml-1">حاسبات المتوسط والثانوي:</span>
+          <a
+            href="/bac"
+            onClick={(e) => handleLinkClick(e, '/bac')}
+            className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition-colors inline-flex items-center gap-1.5"
+          >
+            <Award className="w-3.5 h-3.5 text-amber-300" />
+            <span>حاسبة معدل البكالوريا (جميع الشعب)</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="/semestre"
+            onClick={(e) => handleLinkClick(e, '/semestre')}
+            className="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-xs transition-colors inline-flex items-center gap-1.5"
+          >
+            <Calculator className="w-3.5 h-3.5 text-emerald-700" />
+            <span>المعدل الفصلي بالمعاملات</span>
+          </a>
+          <a
+            href="/target-grade"
+            onClick={(e) => handleLinkClick(e, '/target-grade')}
+            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors inline-flex items-center gap-1.5"
+          >
+            <TrendingUp className="w-3.5 h-3.5 text-slate-700" />
+            <span>كم أحتاج للنجاح؟</span>
+          </a>
         </div>
       </section>
 

@@ -83,6 +83,15 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
+                  href="/bac"
+                  onClick={(e) => handleLinkClick(e, '/bac')}
+                  className="hover:text-emerald-400"
+                >
+                  حاسبة معدل البكالوريا 2026/2027
+                </a>
+              </li>
+              <li>
+                <a
                   href="/semestre"
                   onClick={(e) => handleLinkClick(e, '/semestre')}
                   className="hover:text-emerald-400"
