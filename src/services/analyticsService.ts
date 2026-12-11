@@ -59,3 +59,55 @@ export function trackBacCalculationEvent(streamId: string, streamName: string): 
   }
 }
 
+const sentOrientationActionsThisSession = new Set<string>();
+
+/**
+ * يسجل حدث استخدام مرشد التوجيه الجامعي بعد البكالوريا في GA4 بأمان.
+ */
+export function trackOrientationUsageEvent(
+  actionType: string,
+  streamName: string,
+  domain?: string
+): void {
+  const dedupeKey = `${actionType}:${streamName}:${domain ?? 'all'}`;
+  if (sentOrientationActionsThisSession.has(dedupeKey)) {
+    return;
+  }
+
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', 'bac_orientation_guide_used', {
+      event_category: 'orientation_guide',
+      action_type: actionType,
+      stream_name: streamName,
+      desired_domain: domain || 'الكل'
+    });
+    sentOrientationActionsThisSession.add(dedupeKey);
+  }
+}
+
+const sentOpenedProgramsThisSession = new Set<string>();
+
+/**
+ * يسجل حدث فتح قائمة الجامعات المتاحة لتخصص معين في GA4 بأمان.
+ */
+export function trackOrientationUniversitiesOpenEvent(
+  programId: string,
+  programName: string,
+  streamName: string
+): void {
+  if (sentOpenedProgramsThisSession.has(programId)) {
+    return;
+  }
+
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', 'bac_orientation_universities_opened', {
+      event_category: 'orientation_guide',
+      program_id: programId,
+      program_name: programName,
+      stream_name: streamName
+    });
+    sentOpenedProgramsThisSession.add(programId);
+  }
+}
+
+

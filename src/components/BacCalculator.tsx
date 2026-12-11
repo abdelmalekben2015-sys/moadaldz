@@ -19,13 +19,15 @@ import {
   BookOpen,
   ArrowLeft,
   Info,
-  ShieldCheck
+  ShieldCheck,
+  Compass
 } from 'lucide-react';
 import {
   BAC_STREAMS,
   BacStreamId,
   getBacMention
 } from '../data/bacStreamsData';
+import { BacOrientationGuide } from './BacOrientationGuide';
 import { trackBacCalculationEvent } from '../services/analyticsService';
 import { SavedResult } from '../types';
 
@@ -354,6 +356,15 @@ export const BacCalculator: React.FC<BacCalculatorProps> = ({ onSaveResult, navi
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
             اختر شعبتك الدراسية ليتم تحديث المواد والمعاملات الرسمية تلقائياً، مع دعم خيار الإعفاء من التربية البدنية واحتساب نقاط اللغة الأمازيغية الاختيارية وفق القواعد المعمول بها.
           </p>
+          <div className="pt-1">
+            <a
+              href="#orientation-guide"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-900 underline"
+            >
+              <Compass className="w-3.5 h-3.5" />
+              <span>الانتقال مباشرة إلى مرشد التخصصات والجامعات بعد البكالوريا</span>
+            </a>
+          </div>
         </div>
 
         {/* اختيار الشعبة */}
@@ -788,6 +799,17 @@ export const BacCalculator: React.FC<BacCalculatorProps> = ({ onSaveResult, navi
                 <span>إعادة تعيين النقاط</span>
               </button>
             </div>
+
+            <a
+              href="#orientation-guide"
+              className="w-full px-4 py-2.5 rounded-xl bg-emerald-950/50 hover:bg-emerald-950/75 border border-white/15 text-emerald-100 hover:text-white text-xs font-bold flex items-center justify-between gap-2 transition-colors"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <Compass className="w-4 h-4 text-amber-300" />
+                <span>استكشف التخصصات والجامعات المناسبة لمعدلك</span>
+              </span>
+              <ArrowLeft className="w-3.5 h-3.5" />
+            </a>
           </section>
 
           {/* بطاقة الخطوة التالية للربط الداخلي */}
@@ -869,7 +891,14 @@ export const BacCalculator: React.FC<BacCalculatorProps> = ({ onSaveResult, navi
         </div>
       </div>
 
-      {/* 3. محتوى تعليمي وجدول معاملات مختصر لرفع جودة الصفحة في محركات البحث */}
+      {/* 3. مرشد التخصصات والجامعات بعد البكالوريا (مرتبط تلقائياً بالشعبة والمعدل المحسوب) */}
+      <BacOrientationGuide
+        calculatedStreamId={selectedStreamId}
+        calculatedAverage={calculation.average}
+        hasEnteredAnyGrade={calculation.enteredCount > 0}
+      />
+
+      {/* 4. محتوى تعليمي وجدول معاملات مختصر لرفع جودة الصفحة في محركات البحث */}
       <section className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2.5">
