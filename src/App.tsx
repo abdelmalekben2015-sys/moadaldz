@@ -255,7 +255,7 @@ export default function App() {
       return <TrimesterCalculator onSaveResult={handleSaveResult} />;
     }
     if (currentPath === '/target-grade') {
-      return <TargetGradeCalculator />;
+      return <TargetGradeCalculator navigate={navigate} />;
     }
     if (currentPath === '/university') {
       return <UniversityCalculator onSaveResult={handleSaveResult} navigate={navigate} />;

@@ -125,7 +125,10 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ slug, navigate }) => {
     );
   }
 
-  const relatedArticles = ARTICLES_DB.filter(a => a.slug !== article.slug).slice(0, 3);
+  const relatedArticles = [
+    ...ARTICLES_DB.filter(a => a.slug !== article.slug && a.category === article.category),
+    ...ARTICLES_DB.filter(a => a.slug !== article.slug && a.category !== article.category)
+  ].slice(0, 3);
 
   return (
     <article className="max-w-3xl mx-auto bg-white p-6 md:p-10 rounded-3xl border border-slate-200 shadow-xs space-y-6 mb-24 text-right">
@@ -188,14 +191,27 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ slug, navigate }) => {
             </p>
           </div>
 
-          <a
-            href={article.relatedCalculatorRoute}
-            onClick={(e) => handleLinkClick(e, article.relatedCalculatorRoute)}
-            className="shrink-0 w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
-          >
-            <Calculator className="w-4 h-4" />
-            <span>{article.ctaLabel || 'افتح الحاسبة المرتبطة الآن'}</span>
-          </a>
+          <div className="shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+            <a
+              href={article.relatedCalculatorRoute}
+              onClick={(e) => handleLinkClick(e, article.relatedCalculatorRoute)}
+              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+            >
+              <Calculator className="w-4 h-4" />
+              <span>{article.ctaLabel || 'افتح الحاسبة المرتبطة الآن'}</span>
+            </a>
+
+            {article.secondaryGuideLink && (
+              <a
+                href={article.secondaryGuideLink.route}
+                onClick={(e) => handleLinkClick(e, article.secondaryGuideLink!.route)}
+                className="w-full sm:w-auto px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
+              >
+                <BookOpen className="w-4 h-4 text-amber-300" />
+                <span>{article.secondaryGuideLink.label}</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
 

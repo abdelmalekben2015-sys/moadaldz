@@ -610,6 +610,31 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({ onSa
             </h3>
             <div className="flex flex-wrap gap-2">
               <a
+                href="/guide/lmd-semester-annual-average-guide-algeria"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigate('/guide/lmd-semester-annual-average-guide-algeria');
+                }}
+                className="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
+                <span>دليل حساب المعدل السداسي والسنوي LMD</span>
+                <ArrowLeft className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="/guide/university-passage-rattrapage-chances-algeria"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigate('/guide/university-passage-rattrapage-chances-algeria');
+                }}
+                className="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
+                <span>الانتقال والاستدراك وحساب فرصك في الجامعة</span>
+              </a>
+              <a
                 href="/guide/calcul-moyenne-universitaire-lmd"
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -620,7 +645,6 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({ onSa
               >
                 <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
                 <span>دليل نظام LMD والتعويض السداسي</span>
-                <ArrowLeft className="w-3.5 h-3.5" />
               </a>
               <a
                 href="/rattrapage"

@@ -7,12 +7,16 @@
 import React, { useState, useMemo } from 'react';
 import { 
   TrendingUp, Calculator, CheckCircle2, AlertTriangle, 
-  HelpCircle, Sparkles, ArrowRight, ShieldCheck, Compass
+  HelpCircle, Sparkles, ArrowRight, ShieldCheck, Compass, BookOpen, ArrowLeft
 } from 'lucide-react';
 import { CalculationService } from '../services/calculationService';
 import { trackCalculatorEventOnce } from '../services/analyticsService';
 
-export const TargetGradeCalculator: React.FC = () => {
+interface TargetGradeCalculatorProps {
+  navigate?: (path: string) => void;
+}
+
+export const TargetGradeCalculator: React.FC<TargetGradeCalculatorProps> = ({ navigate }) => {
   const [targetAverage, setTargetAverage] = useState<number>(10.0);
   const [currentAverageExcluding, setCurrentAverageExcluding] = useState<number>(9.4);
   const [sumCoefsOther, setSumCoefsOther] = useState<number>(16);
@@ -299,6 +303,52 @@ export const TargetGradeCalculator: React.FC = () => {
           <p className="text-xs sm:text-sm text-amber-900 leading-relaxed">
             النتائج المعروضة في هذه الأداة هي <strong>تقديرات استرشادية</strong> تساعدك على التخطيط والمحاكاة؛ وتبقى الدقة النهائية مرتبطة بسلم التنقيط المعتمد من طرف الأساتذة وبالمعاملات الرسمية المعتمدة لطورك وشعبتك وفق ما يصدر في كشف النقاط الرسمي لمؤسستك.
           </p>
+        </div>
+
+        {/* أدلة مقترحة ذات صلة */}
+        <div className="pt-4 border-t border-slate-100 space-y-3">
+          <h3 className="text-xs sm:text-sm font-bold text-slate-800">
+            أدلة تعليمية مقترحة تساعدك على حساب فرص النجاح:
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href="/guide/university-passage-rattrapage-chances-algeria"
+              onClick={(e) => {
+                if (!navigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigate('/guide/university-passage-rattrapage-chances-algeria');
+              }}
+              className="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
+              <span>متى يكون الانتقال أو الاستدراك في الجامعة وكيف أحسب فرصي؟</span>
+              <ArrowLeft className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="/guide/plan-your-average-before-exams-target-calculator"
+              onClick={(e) => {
+                if (!navigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigate('/guide/plan-your-average-before-exams-target-calculator');
+              }}
+              className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-slate-700" />
+              <span>كيف تخطط لمعدلك قبل الاختبارات؟</span>
+            </a>
+            <a
+              href="/guide/smart-rattrapage-strategy-algeria"
+              onClick={(e) => {
+                if (!navigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigate('/guide/smart-rattrapage-strategy-algeria');
+              }}
+              className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+              <span>استراتيجية الاستدراك الذكية</span>
+            </a>
+          </div>
         </div>
       </section>
 

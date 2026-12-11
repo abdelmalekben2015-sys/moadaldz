@@ -867,6 +867,27 @@ export const BacCalculator: React.FC<BacCalculatorProps> = ({ onSaveResult, navi
               </a>
 
               <a
+                href="/guide/how-to-order-university-choices-bac-algeria"
+                onClick={(e) => handleLinkClick(e, '/guide/how-to-order-university-choices-bac-algeria')}
+                className="p-3 rounded-2xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all flex items-center justify-between gap-3 group"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                    <Compass className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-bold text-slate-900 block group-hover:text-emerald-800">
+                      كيف أرتّب رغباتي الجامعية بعد البكالوريا بذكاء؟
+                    </span>
+                    <span className="text-[11px] text-slate-500 block">
+                      خطوات عملية للتوازن بين المعدل والشعبة والرغبة الفعلية
+                    </span>
+                  </div>
+                </div>
+                <ArrowLeft className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 shrink-0" />
+              </a>
+
+              <a
                 href="/guide/calcul-moyenne-trimestrielle-algerie"
                 onClick={(e) => handleLinkClick(e, '/guide/calcul-moyenne-trimestrielle-algerie')}
                 className="p-3 rounded-2xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition-all flex items-center justify-between gap-3 group"
