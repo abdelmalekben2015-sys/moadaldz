@@ -6,4 +6,3 @@ coverage/
 *.log
 .env*
 !.env.example
-.moadal_admin_claim.json

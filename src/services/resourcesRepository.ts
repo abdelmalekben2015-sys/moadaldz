@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  * طبقة مستودع الملفات التعليمية (Repository Pattern)
- * تعمل حالياً عبر التخزين المحلي localStorage مع فرض التحقق الإداري عبر الخادم قبل الاعتماد أو الحذف
+ * تعمل حالياً عبر التخزين المحلي localStorage مع التحقق من جلسة المشرف قبل الاعتماد أو الحذف
  */
 
 import {
@@ -108,13 +108,13 @@ class LocalResourceRepository implements ResourceRepository {
     try {
       const initialized = localStorage.getItem(RESOURCES_INITIALIZED_KEY) === '1';
       const raw = localStorage.getItem(RESOURCES_STORAGE_KEY);
-      if (!raw) {
+      if (!raw || raw.trim().startsWith('<')) {
         if (!initialized) {
           localStorage.setItem(RESOURCES_INITIALIZED_KEY, '1');
           localStorage.setItem(RESOURCES_STORAGE_KEY, JSON.stringify(SEED_EDUCATIONAL_RESOURCES));
           return SEED_EDUCATIONAL_RESOURCES;
         }
-        return [];
+        return raw && raw.trim().startsWith('<') ? SEED_EDUCATIONAL_RESOURCES : [];
       }
 
       const parsed = JSON.parse(raw) as EducationalResource[];
