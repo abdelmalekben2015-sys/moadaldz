@@ -37,8 +37,20 @@ export interface LevelCurriculum {
   ruleDescription: string;
 }
 
+export type UniversityLevel = 'L1' | 'L2' | 'L3' | 'M1' | 'M2';
+export type UniversityCycle = 'licence' | 'master';
+export type UniversityUnitCode = 'UEF' | 'UEM' | 'UED' | 'UET';
+export type ModuleEvalMode = 'exam_td' | 'exam_only' | 'custom_ratio';
+
+export interface UniversityUnit {
+  id: string;
+  code: UniversityUnitCode;
+  title: string;
+}
+
 export interface UniversityModule {
   id: string;
+  unitId?: string;
   name: string;
   code?: string;
   coef: number;
@@ -46,8 +58,9 @@ export interface UniversityModule {
   td?: number;
   exam?: number;
   rattrapage?: number;
-  tdWeight?: number;   // الافتراضي 0.40
-  examWeight?: number; // الافتراضي 0.60
+  evalMode?: ModuleEvalMode;
+  tdWeight?: number;   // الافتراضي 0.40 (أو 0 عند امتحان فقط)
+  examWeight?: number; // الافتراضي 0.60 (أو 1 عند امتحان فقط)
 }
 
 export interface UniversityCurriculum {
@@ -56,6 +69,7 @@ export interface UniversityCurriculum {
   branch: string;
   level: string; // L1, L2, L3, M1, M2
   semester: 'S1' | 'S2';
+  units?: UniversityUnit[];
   modules: UniversityModule[];
 }
 

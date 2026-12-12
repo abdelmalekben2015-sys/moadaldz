@@ -277,7 +277,10 @@ export class CalculationService {
    * - في الاستدراك الجامعي: يُؤخذ MAX(امتحان أولي, امتحان استدراك)
    * - قاعدة التعويض (Compensation): إذا كان معدل السداسي >= 10/20، يُكتسب السداسي بالكامل وتُمنح كافة الأرصدة (30 رصيداً).
    */
-  static calculateUniversitySemester(modules: UniversityModule[]): {
+  static calculateUniversitySemester(
+    modules: UniversityModule[],
+    units?: Array<{ id: string; code: 'UEF' | 'UEM' | 'UED' | 'UET'; title: string }>
+  ): {
     semesterAverage: number;
     totalWeightedPoints: number;
     totalCoef: number;
@@ -285,8 +288,30 @@ export class CalculationService {
     acquiredCredits: number;
     isSemesterPassed: boolean;
     compensationApplied: boolean;
+    unitResults: Array<{
+      id: string;
+      code: 'UEF' | 'UEM' | 'UED' | 'UET';
+      title: string;
+      average: number;
+      totalCoef: number;
+      totalCredits: number;
+      acquiredCredits: number;
+      isPassed: boolean;
+      compensationApplied: boolean;
+      modules: Array<{
+        id: string;
+        unitId: string;
+        name: string;
+        average: number;
+        effectiveExam: number;
+        isPassed: boolean;
+        credits: number;
+        coef: number;
+      }>;
+    }>;
     moduleResults: Array<{
       id: string;
+      unitId: string;
       name: string;
       average: number;
       effectiveExam: number;
@@ -294,16 +319,36 @@ export class CalculationService {
       credits: number;
     }>;
   } {
+    const resolvedUnits: Array<{ id: string; code: 'UEF' | 'UEM' | 'UED' | 'UET'; title: string }> =
+      units && units.length > 0
+        ? units
+        : [{ id: 'uef_default', code: 'UEF', title: 'الوحدة التعليمية الأساسية' }];
+
+    const defaultUnitId = resolvedUnits[0].id;
+
     let totalWeightedPoints = 0;
     let totalCoef = 0;
     let totalCredits = 0;
-    let acquiredIndividualCredits = 0;
 
     const moduleResults = modules.map(m => {
-      const coef = Math.max(1, m.coef);
-      const credits = Math.max(1, m.credits);
-      const tdWeight = m.tdWeight ?? 0.40;
-      const examWeight = m.examWeight ?? 0.60;
+      const coef = Math.max(1, m.coef || 1);
+      const credits = Math.max(1, m.credits || 1);
+
+      let tdWeight = m.tdWeight ?? 0.40;
+      let examWeight = m.examWeight ?? 0.60;
+      if (m.evalMode === 'exam_only') {
+        tdWeight = 0;
+        examWeight = 1;
+      } else {
+        const weightSum = tdWeight + examWeight;
+        if (weightSum > 0 && Math.abs(weightSum - 1) > 0.001) {
+          tdWeight = tdWeight / weightSum;
+          examWeight = examWeight / weightSum;
+        } else if (weightSum <= 0) {
+          tdWeight = 0;
+          examWeight = 1;
+        }
+      }
 
       const td = Math.max(0, Math.min(20, m.td ?? 10));
       const initialExam = Math.max(0, Math.min(20, m.exam ?? 10));
@@ -317,26 +362,63 @@ export class CalculationService {
       totalCoef += coef;
       totalCredits += credits;
 
-      if (isPassed) {
-        acquiredIndividualCredits += credits;
-      }
+      const unitId = m.unitId && resolvedUnits.some(u => u.id === m.unitId) ? m.unitId : defaultUnitId;
 
       return {
         id: m.id,
+        unitId,
         name: m.name,
         average: modAvg,
         effectiveExam,
         isPassed,
-        credits
+        credits,
+        coef
+      };
+    });
+
+    // حساب نتائج كل وحدة تعليمية (UE) وتطبيق التعويض داخل الوحدة
+    let creditsFromUnits = 0;
+    const unitResults = resolvedUnits.map(unit => {
+      const unitMods = moduleResults.filter(mr => mr.unitId === unit.id);
+      let unitWeighted = 0;
+      let unitCoef = 0;
+      let unitCredits = 0;
+      let directPassedCredits = 0;
+
+      for (const mr of unitMods) {
+        unitWeighted += mr.average * mr.coef;
+        unitCoef += mr.coef;
+        unitCredits += mr.credits;
+        if (mr.isPassed) {
+          directPassedCredits += mr.credits;
+        }
+      }
+
+      const unitAvg = unitCoef > 0 ? Math.round((unitWeighted / unitCoef) * 100) / 100 : 0;
+      const isUnitPassed = unitMods.length > 0 && unitAvg >= 10;
+      const acquiredUnitCredits = isUnitPassed ? unitCredits : directPassedCredits;
+      creditsFromUnits += acquiredUnitCredits;
+
+      return {
+        id: unit.id,
+        code: unit.code,
+        title: unit.title,
+        average: unitAvg,
+        totalCoef: unitCoef,
+        totalCredits: unitCredits,
+        acquiredCredits: acquiredUnitCredits,
+        isPassed: isUnitPassed,
+        compensationApplied: isUnitPassed && directPassedCredits < unitCredits,
+        modules: unitMods
       };
     });
 
     const semesterAvg = totalCoef > 0 ? totalWeightedPoints / totalCoef : 0;
     const roundedAvg = Math.round(semesterAvg * 100) / 100;
-    const isSemesterPassed = roundedAvg >= 10.0;
+    const isSemesterPassed = roundedAvg >= 10.0 && modules.length > 0;
 
-    // مبدأ التعويض LMD الجزائري: إذا كان السداسي >= 10، يكتسب الطالب الـ 30 رصيداً كاملة
-    const acquiredCredits = isSemesterPassed ? totalCredits : acquiredIndividualCredits;
+    // مبدأ التعويض LMD الجزائري: إذا كان السداسي >= 10، يكتسب الطالب كافة أرصدة السداسي (30)
+    const acquiredCredits = isSemesterPassed ? totalCredits : creditsFromUnits;
 
     return {
       semesterAverage: roundedAvg,
@@ -345,8 +427,78 @@ export class CalculationService {
       totalCredits,
       acquiredCredits,
       isSemesterPassed,
-      compensationApplied: isSemesterPassed && acquiredIndividualCredits < totalCredits,
-      moduleResults
+      compensationApplied: isSemesterPassed && creditsFromUnits < totalCredits,
+      unitResults,
+      moduleResults: moduleResults.map(({ id, unitId, name, average, effectiveExam, isPassed, credits }) => ({
+        id,
+        unitId,
+        name,
+        average,
+        effectiveExam,
+        isPassed,
+        credits
+      }))
+    };
+  }
+
+  /**
+   * حساب المعدل السنوي والتعويض بين السداسيين في نظام LMD (القرار 712)
+   */
+  static calculateUniversityAnnual(params: {
+    s1Average: number;
+    s1Coef: number;
+    s1CreditsAcquired: number;
+    s1TotalCredits: number;
+    s2Average: number;
+    s2Coef: number;
+    s2CreditsAcquired: number;
+    s2TotalCredits: number;
+    weightingMode?: 'equal' | 'weighted';
+  }): {
+    annualAverage: number;
+    totalCredits: number;
+    acquiredCredits: number;
+    isAnnualPassed: boolean;
+    annualCompensationApplied: boolean;
+    debtCreditsEligible: boolean;
+  } {
+    const {
+      s1Average,
+      s1Coef,
+      s1CreditsAcquired,
+      s1TotalCredits,
+      s2Average,
+      s2Coef,
+      s2CreditsAcquired,
+      s2TotalCredits,
+      weightingMode = 'weighted'
+    } = params;
+
+    const safeS1 = Math.max(0, Math.min(20, s1Average));
+    const safeS2 = Math.max(0, Math.min(20, s2Average));
+    const sumCoef = s1Coef + s2Coef;
+
+    const rawAnnual =
+      weightingMode === 'weighted' && sumCoef > 0
+        ? (safeS1 * s1Coef + safeS2 * s2Coef) / sumCoef
+        : (safeS1 + safeS2) / 2;
+
+    const annualAverage = Math.round(rawAnnual * 100) / 100;
+    const totalCredits = s1TotalCredits + s2TotalCredits;
+    const rawAcquired = s1CreditsAcquired + s2CreditsAcquired;
+    const isAnnualPassed = annualAverage >= 10.0;
+    const acquiredCredits = isAnnualPassed ? totalCredits : rawAcquired;
+    const annualCompensationApplied =
+      isAnnualPassed && (safeS1 < 10 || safeS2 < 10) && rawAcquired < totalCredits;
+    const debtCreditsEligible = !isAnnualPassed && rawAcquired >= Math.round(totalCredits * 0.5);
+
+    return {
+      annualAverage,
+      totalCredits,
+      acquiredCredits,
+      isAnnualPassed,
+      annualCompensationApplied,
+      debtCreditsEligible
     };
   }
 
