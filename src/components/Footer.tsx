@@ -117,6 +117,24 @@ export const Footer: React.FC<FooterProps> = ({
                   حاسبة المعدل الجامعي LMD
                 </a>
               </li>
+              <li>
+                <a
+                  href="/exams-bank"
+                  onClick={(e) => handleLinkClick(e, '/exams-bank')}
+                  className="hover:text-emerald-400"
+                >
+                  بنك الفروض والاختبارات
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/lessons-bank"
+                  onClick={(e) => handleLinkClick(e, '/lessons-bank')}
+                  className="hover:text-emerald-400"
+                >
+                  بنك الدروس والملخصات
+                </a>
+              </li>
             </ul>
           </div>
 

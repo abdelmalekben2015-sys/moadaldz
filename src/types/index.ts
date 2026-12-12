@@ -115,3 +115,60 @@ export interface TestExecutionResult {
   passed: boolean;
   details: string;
 }
+
+export type ResourceBankType = 'exams' | 'lessons';
+export type ResourceContentType = 'lesson' | 'summary' | 'test' | 'exam';
+export type ResourceStatus = 'published' | 'pending_review';
+export type SchoolTrimester = 'الفصل الأول' | 'الفصل الثاني' | 'الفصل الثالث';
+
+export interface ResourceAttachmentMeta {
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  fileKind: 'pdf' | 'word' | 'image';
+  /** رابط البيانات المحلي (DataURL للملفات الصغيرة أو ObjectURL للجلسة أو رابط سحابي مستقبلاً) */
+  fileUrl?: string;
+  isSessionOnlyUrl?: boolean;
+}
+
+export interface EducationalResource {
+  id: string;
+  title: string;
+  notes?: string;
+  contributorName: string;
+  bankType: ResourceBankType;
+  contentType: ResourceContentType;
+  hasSolution: boolean;
+  cycle: EducationCycle;
+  /** السنة المدرسية (مثل 5AP، 4AM، 3AS) أو الطور الجامعي (L1..M2) */
+  levelLabel: string;
+  /** الشعبة للثانوي أو الميدان/التخصص للجامعة */
+  branchOrSpecialty?: string;
+  /** المادة المدرسية أو اسم المقياس الجامعي */
+  subjectOrModule: string;
+  /** الفصل الدراسي أو السداسي الجامعي */
+  periodLabel: string;
+  attachment: ResourceAttachmentMeta;
+  /** نص استعراضي مختصر للملفات المرجعية الأولية */
+  previewOutline?: string;
+  status: ResourceStatus;
+  storageProvider: 'local' | 'firebase' | 'supabase';
+  createdAt: string;
+  downloadsCount: number;
+}
+
+export interface CreateResourceInput {
+  title: string;
+  notes?: string;
+  contributorName: string;
+  bankType: ResourceBankType;
+  contentType: ResourceContentType;
+  hasSolution: boolean;
+  cycle: EducationCycle;
+  levelLabel: string;
+  branchOrSpecialty?: string;
+  subjectOrModule: string;
+  periodLabel: string;
+  file: File;
+}
+

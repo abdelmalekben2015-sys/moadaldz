@@ -24,8 +24,11 @@ import { SavedResultsModal } from './components/SavedResultsModal';
 import { EngineDiagnosticsModal } from './components/EngineDiagnosticsModal';
 import { RuleRegistryModal } from './components/RuleRegistryModal';
 import { AdminPreviewModal } from './components/AdminPreviewModal';
-import { SavedResult } from './types';
+import { EducationalBankView } from './components/EducationalBankView';
+import { ContributeModal } from './components/ContributeModal';
+import { SavedResult, ResourceBankType } from './types';
 import { ARTICLES_DB } from './data/articlesData';
+import { resourcesRepository } from './services/resourcesRepository';
 import { trackCalculatorEventOnce } from './services/analyticsService';
 import { Sparkles, Calculator, TrendingUp, Award, BookOpen } from 'lucide-react';
 
@@ -54,6 +57,29 @@ export default function App() {
   const [isDiagnosticsModalOpen, setIsDiagnosticsModalOpen] = useState(false);
   const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
   const [isAdminPreviewModalOpen, setIsAdminPreviewModalOpen] = useState(false);
+  const [isContributeModalOpen, setIsContributeModalOpen] = useState(false);
+  const [contributeDefaultBank, setContributeDefaultBank] = useState<ResourceBankType>('exams');
+  const [resourcesRefreshSignal, setResourcesRefreshSignal] = useState(0);
+  const [bankCounts, setBankCounts] = useState<{ exams: number; lessons: number }>({
+    exams: 4,
+    lessons: 4,
+  });
+
+  useEffect(() => {
+    Promise.all([
+      resourcesRepository.listResources({ bankType: 'exams' }),
+      resourcesRepository.listResources({ bankType: 'lessons' }),
+    ])
+      .then(([examsList, lessonsList]) => {
+        setBankCounts({ exams: examsList.length, lessons: lessonsList.length });
+      })
+      .catch(() => {});
+  }, [resourcesRefreshSignal]);
+
+  const openContributeModal = (defaultBank: ResourceBankType = 'exams') => {
+    setContributeDefaultBank(defaultBank);
+    setIsContributeModalOpen(true);
+  };
 
   // تحديث التخزين المحلي
   const handleSaveResult = (newResult: SavedResult) => {
@@ -130,6 +156,12 @@ export default function App() {
     } else if (currentPath === '/bac') {
       title = "حاسبة معدل البكالوريا 2026/2027 لجميع الشعب في الجزائر - معدل DZ";
       desc = "احسب معدل البكالوريا 2026/2027 في الجزائر بدقة لجميع الشعب السبع بالمعاملات الرسمية، مع دعم الإعفاء من التربية البدنية ونقاط اللغة الأمازيغية الاختيارية.";
+    } else if (currentPath === '/exams-bank') {
+      title = "بنك الفروض والاختبارات مع الحلول لجميع الأطوار في الجزائر | معدل DZ";
+      desc = "تصفح وحمّل فروضاً محروسة واختبارات فصلية وامتحانات جامعية لجميع الأطوار (ابتدائي، متوسط، ثانوي، وجامعي LMD) مع الحلول النموذجية وبأسماء المساهمين.";
+    } else if (currentPath === '/lessons-bank') {
+      title = "بنك الدروس والملخصات التعليمية لجميع الأطوار في الجزائر | معدل DZ";
+      desc = "مكتبة منظمة للدروس والملخصات ومطويات المراجعة للابتدائي والمتوسط والثانوي والجامعة LMD في الجزائر، منشورة باسم أصحابها.";
     } else if (currentPath === '/guide') {
       title = "أدلة حساب المعدلات والاستدراك ونظام LMD في الجزائر | معدل DZ";
       desc = "شروحات وأدلة تعليمية استرشادية حول طرق حساب المعدل الفصلي والسنوي، الامتحان الاستدراكي، ونظام الأرصدة والتعويض الجامعي LMD في الجزائر.";
@@ -170,6 +202,8 @@ export default function App() {
       currentPath === '/target-grade' ||
       currentPath === '/university' ||
       currentPath === '/bac' ||
+      currentPath === '/exams-bank' ||
+      currentPath === '/lessons-bank' ||
       currentPath === '/guide' ||
       isArticleKnown ||
       currentPath === '/faq' ||
@@ -245,6 +279,9 @@ export default function App() {
           navigate={navigate}
           openRulesModal={() => setIsRulesModalOpen(true)}
           openDiagnosticsModal={() => setIsDiagnosticsModalOpen(true)}
+          onOpenUpload={openContributeModal}
+          examsCount={bankCounts.exams}
+          lessonsCount={bankCounts.lessons}
         />
       );
     }
@@ -262,6 +299,26 @@ export default function App() {
     }
     if (currentPath === '/bac') {
       return <BacCalculator onSaveResult={handleSaveResult} navigate={navigate} />;
+    }
+    if (currentPath === '/exams-bank') {
+      return (
+        <EducationalBankView
+          bankType="exams"
+          navigate={navigate}
+          onOpenUpload={openContributeModal}
+          refreshSignal={resourcesRefreshSignal}
+        />
+      );
+    }
+    if (currentPath === '/lessons-bank') {
+      return (
+        <EducationalBankView
+          bankType="lessons"
+          navigate={navigate}
+          onOpenUpload={openContributeModal}
+          refreshSignal={resourcesRefreshSignal}
+        />
+      );
     }
     if (currentPath === '/guide') {
       return <GuideListView navigate={navigate} />;
@@ -396,6 +453,14 @@ export default function App() {
       <AdminPreviewModal
         isOpen={isAdminPreviewModalOpen}
         onClose={() => setIsAdminPreviewModalOpen(false)}
+      />
+
+      <ContributeModal
+        isOpen={isContributeModalOpen}
+        onClose={() => setIsContributeModalOpen(false)}
+        defaultBankType={contributeDefaultBank}
+        navigate={navigate}
+        onResourceCreated={() => setResourcesRefreshSignal(prev => prev + 1)}
       />
 
     </div>

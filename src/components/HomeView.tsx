@@ -9,17 +9,25 @@ import React, { useState } from 'react';
 import { 
   Sparkles, Calculator, TrendingUp, Award, ChevronDown, ArrowLeft, ShieldCheck, BookOpen
 } from 'lucide-react';
+import { ContributeSectionCard } from './ContributeSectionCard';
+import { ResourceBankType } from '../types';
 
 interface HomeViewProps {
   navigate: (path: string) => void;
   openRulesModal: () => void;
   openDiagnosticsModal: () => void;
+  onOpenUpload: (defaultBank?: ResourceBankType) => void;
+  examsCount?: number;
+  lessonsCount?: number;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({ 
   navigate, 
   openRulesModal,
-  openDiagnosticsModal 
+  openDiagnosticsModal,
+  onOpenUpload,
+  examsCount,
+  lessonsCount,
 }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
@@ -165,6 +173,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
       </section>
+
+      {/* بطاقة ساهم معنا في إثراء المحتوى التعليمي وربطها ببنكي الفروض والدروس */}
+      <ContributeSectionCard
+        onOpenUpload={onOpenUpload}
+        navigate={navigate}
+        examsCount={examsCount}
+        lessonsCount={lessonsCount}
+      />
 
       {/* 3. قسم دليل التلميذ الجزائري - متطابق تماماً مع الصورة المرفقة */}
       <section className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 md:p-8 shadow-xs space-y-5">

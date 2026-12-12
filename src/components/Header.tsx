@@ -6,7 +6,7 @@
 import React, { useState } from 'react';
 import { 
   Calculator, Sparkles, BookOpen, GraduationCap, 
-  Award, TrendingUp, History, ShieldCheck, Menu, X, ArrowLeft
+  Award, TrendingUp, History, ShieldCheck, Menu, X, FileCheck2
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -33,6 +33,8 @@ export const Header: React.FC<HeaderProps> = ({
     { label: 'المعدل الفصلي', path: '/semestre', icon: <Calculator className="w-4 h-4 text-blue-600" /> },
     { label: 'العلامة المطلوبة للنجاح', path: '/target-grade', icon: <TrendingUp className="w-4 h-4 text-amber-600" /> },
     { label: 'المعدل الجامعي LMD', path: '/university', icon: <Award className="w-4 h-4 text-indigo-600" /> },
+    { label: 'بنك الفروض والاختبارات', path: '/exams-bank', icon: <FileCheck2 className="w-4 h-4 text-amber-600" /> },
+    { label: 'بنك الدروس والملخصات', path: '/lessons-bank', icon: <BookOpen className="w-4 h-4 text-emerald-600" /> },
     { label: 'دليل المعدلات', path: '/guide', icon: <BookOpen className="w-4 h-4 text-purple-600" /> },
   ];
 
@@ -185,13 +187,39 @@ export const Header: React.FC<HeaderProps> = ({
             <a
               href="/guide"
               onClick={(e) => handleNavLinkClick(e, '/guide')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
+              className={`px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                 currentPath.startsWith('/guide')
                   ? 'text-emerald-700 font-bold bg-emerald-50'
                   : 'text-slate-600 hover:text-emerald-700'
               }`}
             >
               دليل القواعد
+            </a>
+
+            {/* بنك الفروض */}
+            <a
+              href="/exams-bank"
+              onClick={(e) => handleNavLinkClick(e, '/exams-bank')}
+              className={`px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
+                currentPath === '/exams-bank'
+                  ? 'text-amber-800 font-bold bg-amber-50'
+                  : 'text-slate-600 hover:text-emerald-700'
+              }`}
+            >
+              بنك الفروض
+            </a>
+
+            {/* بنك الدروس */}
+            <a
+              href="/lessons-bank"
+              onClick={(e) => handleNavLinkClick(e, '/lessons-bank')}
+              className={`px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
+                currentPath === '/lessons-bank'
+                  ? 'text-emerald-700 font-bold bg-emerald-50'
+                  : 'text-slate-600 hover:text-emerald-700'
+              }`}
+            >
+              بنك الدروس
             </a>
           </nav>
 
