@@ -6,7 +6,7 @@
 import React from 'react';
 import { 
   Calculator, Shield, ShieldCheck, Mail, BookOpen, 
-  Sparkles, CheckCircle2, Award, Heart
+  Sparkles, CheckCircle2, Award, Heart, Lock, Unlock
 } from 'lucide-react';
 import { ARTICLES_DB } from '../data/articlesData';
 
@@ -14,12 +14,16 @@ interface FooterProps {
   navigate: (path: string) => void;
   openRulesModal: () => void;
   openAdminPreviewModal: () => void;
+  openAdminAuthModal: () => void;
+  isAdmin: boolean;
 }
 
 export const Footer: React.FC<FooterProps> = ({ 
   navigate, 
   openRulesModal,
-  openAdminPreviewModal 
+  openAdminPreviewModal,
+  openAdminAuthModal,
+  isAdmin,
 }) => {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -63,6 +67,19 @@ export const Footer: React.FC<FooterProps> = ({
                 className="inline-flex items-center gap-1 bg-slate-800 hover:bg-slate-750 text-slate-300 px-2.5 py-1 rounded border border-slate-700 font-medium"
               >
                 <span>إدارة القواعد (المشرف)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={openAdminAuthModal}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded border font-bold cursor-pointer ${
+                  isAdmin
+                    ? 'bg-emerald-900/60 border-emerald-500 text-emerald-300'
+                    : 'bg-slate-800 hover:bg-slate-750 border-slate-700 text-amber-300'
+                }`}
+              >
+                {isAdmin ? <Unlock className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
+                <span>{isAdmin ? 'وضع المشرف مفعّل' : 'وضع المشرف (بنوك الملفات)'}</span>
               </button>
             </div>
           </div>

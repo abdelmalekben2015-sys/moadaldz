@@ -26,6 +26,7 @@ import { RuleRegistryModal } from './components/RuleRegistryModal';
 import { AdminPreviewModal } from './components/AdminPreviewModal';
 import { EducationalBankView } from './components/EducationalBankView';
 import { ContributeModal } from './components/ContributeModal';
+import { AdminAuthModal } from './components/AdminAuthModal';
 import { SavedResult, ResourceBankType } from './types';
 import { ARTICLES_DB } from './data/articlesData';
 import { resourcesRepository } from './services/resourcesRepository';
@@ -57,6 +58,8 @@ export default function App() {
   const [isDiagnosticsModalOpen, setIsDiagnosticsModalOpen] = useState(false);
   const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
   const [isAdminPreviewModalOpen, setIsAdminPreviewModalOpen] = useState(false);
+  const [isAdminAuthModalOpen, setIsAdminAuthModalOpen] = useState(false);
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [isContributeModalOpen, setIsContributeModalOpen] = useState(false);
   const [contributeDefaultBank, setContributeDefaultBank] = useState<ResourceBankType>('exams');
   const [resourcesRefreshSignal, setResourcesRefreshSignal] = useState(0);
@@ -307,6 +310,13 @@ export default function App() {
           navigate={navigate}
           onOpenUpload={openContributeModal}
           refreshSignal={resourcesRefreshSignal}
+          isAdmin={isAdminAuthenticated}
+          onOpenAdminAuth={() => setIsAdminAuthModalOpen(true)}
+          onAdminSessionExpired={() => {
+            setIsAdminAuthenticated(false);
+            setIsAdminAuthModalOpen(true);
+          }}
+          onDataChanged={() => setResourcesRefreshSignal(prev => prev + 1)}
         />
       );
     }
@@ -317,6 +327,13 @@ export default function App() {
           navigate={navigate}
           onOpenUpload={openContributeModal}
           refreshSignal={resourcesRefreshSignal}
+          isAdmin={isAdminAuthenticated}
+          onOpenAdminAuth={() => setIsAdminAuthModalOpen(true)}
+          onAdminSessionExpired={() => {
+            setIsAdminAuthenticated(false);
+            setIsAdminAuthModalOpen(true);
+          }}
+          onDataChanged={() => setResourcesRefreshSignal(prev => prev + 1)}
         />
       );
     }
@@ -429,6 +446,8 @@ export default function App() {
         navigate={navigate}
         openRulesModal={() => setIsRulesModalOpen(true)}
         openAdminPreviewModal={() => setIsAdminPreviewModalOpen(true)}
+        openAdminAuthModal={() => setIsAdminAuthModalOpen(true)}
+        isAdmin={isAdminAuthenticated}
       />
 
       {/* النوافذ المنبثقة (Modals) */}
@@ -453,6 +472,13 @@ export default function App() {
       <AdminPreviewModal
         isOpen={isAdminPreviewModalOpen}
         onClose={() => setIsAdminPreviewModalOpen(false)}
+      />
+
+      <AdminAuthModal
+        isOpen={isAdminAuthModalOpen}
+        onClose={() => setIsAdminAuthModalOpen(false)}
+        isAdmin={isAdminAuthenticated}
+        onAuthChange={setIsAdminAuthenticated}
       />
 
       <ContributeModal
