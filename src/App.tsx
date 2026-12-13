@@ -64,8 +64,8 @@ export default function App() {
   const [contributeDefaultBank, setContributeDefaultBank] = useState<ResourceBankType>('exams');
   const [resourcesRefreshSignal, setResourcesRefreshSignal] = useState(0);
   const [bankCounts, setBankCounts] = useState<{ exams: number; lessons: number }>({
-    exams: 4,
-    lessons: 4,
+    exams: 0,
+    lessons: 0,
   });
 
   useEffect(() => {

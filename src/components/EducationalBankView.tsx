@@ -1,7 +1,8 @@
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
- * صفحة عرض بنكي «الفروض والاختبارات» و«الدروس والملخصات» مع الفلاتر والمعاينة والتحميل ووضع المشرف المحمي
+ * صفحة عرض بنكي «الفروض والاختبارات» و«الدروس والملخصات»
+ * تعرض الملفات الحقيقية من public/files/ مع روابط مباشرة للمعاينة والتحميل ووضع المشرف
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -14,7 +15,7 @@ import {
   CheckCircle2,
   FileText,
   Download,
-  Eye,
+  ExternalLink,
   ShieldCheck,
   UserCheck,
   X,
@@ -80,9 +81,6 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
   const [moderationRequired, setModerationRequired] = useState<boolean>(() =>
     resourcesRepository.getModerationRequired()
   );
-
-  // نافذة المعاينة
-  const [previewItem, setPreviewItem] = useState<EducationalResource | null>(null);
 
   const loadItems = () => {
     setIsLoading(true);
@@ -172,7 +170,7 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
           item.subjectOrModule,
           item.levelLabel,
           item.branchOrSpecialty || '',
-          item.periodLabel,
+          item.periodLabel || '',
         ]
           .join(' ')
           .toLowerCase();
@@ -240,9 +238,6 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
       await resourcesRepository.deleteResource(item.id);
       setItems((prev) => prev.filter((x) => x.id !== item.id));
       setConfirmDeleteId(null);
-      if (previewItem?.id === item.id) {
-        setPreviewItem(null);
-      }
       onDataChanged?.();
       showToast(`تم حذف الملف «${item.title}» نهائياً.`);
     } catch (err) {
@@ -266,53 +261,6 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
       setAdminActionError(err instanceof Error ? err.message : 'تعذر تغيير الإعداد.');
       onAdminSessionExpired();
     }
-  };
-
-  const handleDownload = async (item: EducationalResource) => {
-    await resourcesRepository.incrementDownloads(item.id);
-    setItems((prev) =>
-      prev.map((x) => (x.id === item.id ? { ...x, downloadsCount: x.downloadsCount + 1 } : x))
-    );
-
-    if (item.attachment.fileUrl) {
-      const link = document.createElement('a');
-      link.href = item.attachment.fileUrl;
-      link.download = item.attachment.fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      return;
-    }
-
-    const contentText = [
-      `منصة معدل DZ — ${
-        item.bankType === 'exams' ? 'بنك الفروض والاختبارات' : 'بنك الدروس والملخصات'
-      }`,
-      `==================================================`,
-      `العنوان: ${item.title}`,
-      `التصنيف: ${CONTENT_TYPE_LABELS[item.contentType]} | ${CYCLE_LABELS[item.cycle]}`,
-      `السنة / الطور: ${item.levelLabel}`,
-      item.branchOrSpecialty ? `الشعبة / الميدان: ${item.branchOrSpecialty}` : '',
-      `المادة / المقياس: ${item.subjectOrModule}`,
-      `الفصل / السداسي: ${item.periodLabel}`,
-      `الحل النموذجي: ${item.hasSolution ? 'مرفق بالحل النموذجي' : 'غير مرفق'}`,
-      `بمساهمة: ${item.contributorName} (حقوق المساهم محفوظة)`,
-      ``,
-      item.notes ? `ملاحظة المساهم:\n${item.notes}\n` : '',
-      item.previewOutline ? `ملخص المحتوى:\n${item.previewOutline}\n` : '',
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    const blob = new Blob(['\uFEFF' + contentText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${item.attachment.fileName.replace(/\.[^/.]+$/, '')}_moadaldz.txt`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const isExamsBank = bankType === 'exams';
@@ -344,8 +292,8 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
 
             <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed max-w-3xl">
               {isExamsBank
-                ? 'فروض محروسة واختبارات فصلية وامتحانات جامعية مصنفة حسب الطور والسنة والشعبة والمادة، مع الحلول النموذجية وموثقة بأسماء الأساتذة والطلبة المساهمين.'
-                : 'دروس منظمة وملخصات مركزة ومطويات مراجعة للابتدائي والمتوسط والثانوي والجامعة (LMD)، منشورة بأسماء أصحابها لتسهيل المراجعة.'}
+                ? 'فروض محروسة واختبارات فصلية وامتحانات جامعية بصيغة PDF مصنفة حسب الطور والسنة والمادة، مع الحلول النموذجية وموثقة بأسماء الأساتذة والطلبة المساهمين.'
+                : 'دروس منظمة وملخصات مركزة بصيغة PDF للابتدائي والمتوسط والثانوي والجامعة (LMD)، منشورة بأسماء أصحابها لتسهيل المراجعة.'}
             </p>
           </div>
 
@@ -498,7 +446,7 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
               type="text"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              placeholder="ابحث بالعنوان، المادة، المقياس، أو اسم المساهم..."
+              placeholder="ابحث بالعنوان، المادة، السنة، أو اسم المساهم..."
               className="w-full pr-10 pl-8 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
             {searchText && (
@@ -543,14 +491,14 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label className="block text-[11px] font-bold text-slate-600 mb-1">
-              السنة / المستوى
+              السنة / التخصص (Grade)
             </label>
             <select
               value={levelFilter}
               onChange={(e) => setLevelFilter(e.target.value)}
               className="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900"
             >
-              <option value="all">جميع السنوات والمستويات</option>
+              <option value="all">جميع السنوات والتخصصات</option>
               {availableLevels.map((lv) => (
                 <option key={lv} value={lv}>
                   {lv}
@@ -561,7 +509,7 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
 
           <div>
             <label className="block text-[11px] font-bold text-slate-600 mb-1">
-              الشعبة / التخصص الجامعي
+              الشعبة / الميدان
             </label>
             <select
               value={branchFilter}
@@ -569,7 +517,7 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
               disabled={availableBranches.length === 0}
               className="w-full p-2.5 rounded-xl border border-slate-300 bg-white disabled:bg-slate-100 disabled:text-slate-400 text-xs font-bold text-slate-900"
             >
-              <option value="all">جميع الشعب والتخصصات</option>
+              <option value="all">جميع الشعب والميادين</option>
               {availableBranches.map((br) => (
                 <option key={br} value={br}>
                   {br}
@@ -612,26 +560,30 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
         </div>
       </section>
 
-      {/* قائمة البطاقات */}
+      {/* قائمة البطاقات أو رسالة القسم الفارغ الأنيقة */}
       {isLoading ? (
         <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center text-xs font-bold text-slate-500">
           جاري تحميل الملفات التعليمية...
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-3">
-          <FileText className="w-10 h-10 text-slate-300 mx-auto" />
-          <h2 className="text-base font-black text-slate-800">
-            لا توجد ملفات مطابقة لخيارات البحث الحالية
+        <div className="bg-gradient-to-b from-white to-slate-50/70 rounded-3xl border border-slate-200 p-10 sm:p-12 text-center space-y-4 shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto">
+            <FileText className="w-7 h-7" />
+          </div>
+          <h2 className="text-base sm:text-lg font-black text-slate-900 max-w-lg mx-auto leading-relaxed">
+            لا توجد ملفات مضافة في هذا القسم حالياً — يمكنك المساهمة بإرسال ملفاتك
           </h2>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
-            يمكنك تعديل الفلاتر أعلاه، أو المبادرة برفع أول ملف في هذا القسم باسمك ليستفيد منه الجميع.
+          <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+            {hasActiveFilters
+              ? 'جرّب مسح الفلاتر لعرض جميع الملفات المتوفرة، أو أضف ملفاً جديداً في هذا التصنيف.'
+              : 'كل ملف يُضاف يُنشر مباشرة باسم صاحبه ليصل إليه التلاميذ والطلبة مجاناً بصيغة PDF.'}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer"
               >
                 عرض جميع الملفات
               </button>
@@ -639,9 +591,10 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenUpload(bankType)}
-              className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black flex items-center gap-1.5 shadow-xs cursor-pointer"
             >
-              ارفع ملفك الآن
+              <UploadCloud className="w-4 h-4 text-amber-300" />
+              <span>ساهم بإرسال ملف الآن</span>
             </button>
           </div>
         </div>
@@ -650,6 +603,8 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
           {filteredItems.map((item) => {
             const isPending = item.status === 'pending_review';
             const isConfirmingDelete = confirmDeleteId === item.id;
+            const sizeLabel = formatFileSize(item.attachment.sizeBytes);
+            const hasDirectFileUrl = Boolean(item.attachment.fileUrl);
 
             return (
               <article
@@ -668,7 +623,7 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
                       <span aria-hidden="true">·</span>
                       <span>{CYCLE_LABELS[item.cycle]}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{item.levelLabel}</span>
+                      <span className="text-slate-700">{item.levelLabel}</span>
                       {item.branchOrSpecialty && (
                         <>
                           <span aria-hidden="true">·</span>
@@ -705,14 +660,18 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
                     {item.title}
                   </h2>
 
-                  {/* المادة والفصل */}
+                  {/* المادة والسنة/الفصل */}
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-600">
                     <span>
                       المادة/المقياس:{' '}
                       <strong className="text-slate-900">{item.subjectOrModule}</strong>
                     </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{item.periodLabel}</span>
+                    {item.periodLabel && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{item.periodLabel}</span>
+                      </>
+                    )}
                   </div>
 
                   {item.notes && (
@@ -745,35 +704,44 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
                   </div>
                 </div>
 
-                {/* معلومات الملف + أزرار المعاينة والتحميل + أزرار المشرف (اعتماد / حذف) */}
+                {/* معلومات الملف + أزرار المعاينة (target="_blank") والتحميل المباشر (download) */}
                 <div className="pt-3 border-t border-slate-100 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="text-[11px] text-slate-500 font-semibold tabular-nums">
                       <span>{item.attachment.fileKind.toUpperCase()}</span>
-                      <span className="mx-1.5" aria-hidden="true">·</span>
-                      <span>{formatFileSize(item.attachment.sizeBytes)}</span>
-                      <span className="mx-1.5" aria-hidden="true">·</span>
-                      <span>{item.downloadsCount} تحميل</span>
+                      {sizeLabel && (
+                        <>
+                          <span className="mx-1.5" aria-hidden="true">·</span>
+                          <span>{sizeLabel}</span>
+                        </>
+                      )}
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setPreviewItem(item)}
-                        className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>معاينة</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDownload(item)}
-                        className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>تحميل</span>
-                      </button>
-                    </div>
+                    {hasDirectFileUrl ? (
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={item.attachment.fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>معاينة</span>
+                        </a>
+                        <a
+                          href={item.attachment.fileUrl}
+                          download={item.attachment.fileName}
+                          className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>تحميل</span>
+                        </a>
+                      </div>
+                    ) : (
+                      <span className="text-[11px] text-slate-400 font-bold">
+                        رابط الجلسة منتهٍ — أعد الرفع
+                      </span>
+                    )}
                   </div>
 
                   {/* أزرار المشرف (حذف / اعتماد) تظهر فقط عند تفعيل وضع المشرف */}
@@ -854,101 +822,6 @@ export const EducationalBankView: React.FC<EducationalBankViewProps> = ({
           ارفع ملفك الآن
         </button>
       </section>
-
-      {/* نافذة معاينة الملف */}
-      {previewItem && (
-        <div
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
-          dir="rtl"
-        >
-          <div className="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
-              <div className="min-w-0">
-                <h3 className="text-sm sm:text-base font-black truncate">{previewItem.title}</h3>
-                <p className="text-[11px] text-slate-300 truncate">
-                  بمساهمة: {previewItem.contributorName} · {previewItem.subjectOrModule} ·{' '}
-                  {previewItem.levelLabel}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewItem(null)}
-                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white shrink-0"
-                aria-label="إغلاق المعاينة"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 overflow-y-auto space-y-4 flex-1">
-              {previewItem.attachment.fileUrl && previewItem.attachment.fileKind === 'image' ? (
-                <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 text-center p-2">
-                  <img
-                    src={previewItem.attachment.fileUrl}
-                    alt={previewItem.title}
-                    className="max-h-[60vh] mx-auto rounded-xl object-contain"
-                  />
-                </div>
-              ) : previewItem.attachment.fileUrl && previewItem.attachment.fileKind === 'pdf' ? (
-                <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 h-[60vh]">
-                  <iframe
-                    src={previewItem.attachment.fileUrl}
-                    title={previewItem.title}
-                    className="w-full h-full border-0"
-                  />
-                </div>
-              ) : (
-                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-right">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700">
-                    <span>اسم الملف: {previewItem.attachment.fileName}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">
-                      الحجم: {formatFileSize(previewItem.attachment.sizeBytes)}
-                    </span>
-                  </div>
-                  {previewItem.notes && (
-                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                      {previewItem.notes}
-                    </p>
-                  )}
-                  {previewItem.previewOutline ? (
-                    <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">
-                      {previewItem.previewOutline}
-                    </div>
-                  ) : (
-                    <p className="text-xs text-slate-500">
-                      ملف Word أو مرفق محفوظ محلياً — يمكنك تحميله مباشرة عبر زر التحميل أدناه.
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
-              <span className="text-xs font-bold text-emerald-800">
-                بمساهمة: {previewItem.contributorName}
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPreviewItem(null)}
-                  className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
-                >
-                  إغلاق
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDownload(previewItem)}
-                  className="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>تحميل الملف</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

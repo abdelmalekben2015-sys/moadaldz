@@ -1,22 +1,28 @@
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
- * طبقة مستودع الملفات التعليمية (Repository Pattern)
- * تعمل حالياً عبر التخزين المحلي localStorage مع التحقق من جلسة المشرف قبل الاعتماد أو الحذف
+ * مستودع الملفات التعليمية (Repository Pattern)
+ * يقرأ الملفات الحقيقية من الكتالوج الثابت (src/data/staticFiles.ts -> public/files/)
+ * ويدمج معها المساهمات المحلية المرفوعة حديثاً عبر المتصفح مع صلاحيات المشرف
  */
 
 import {
   CreateResourceInput,
+  EducationCycle,
   EducationalResource,
   ResourceAttachmentMeta,
   ResourceBankType,
+  ResourceContentType,
   ResourceStatus,
+  StaticEducationalFile,
 } from '../types';
-import { SEED_EDUCATIONAL_RESOURCES } from '../data/educationalResourcesData';
+import { STATIC_FILES } from '../data/staticFiles';
 import { adminAuthService } from './adminAuthService';
 
-export const RESOURCES_STORAGE_KEY = 'moadel_dz_educational_resources_v1';
-const RESOURCES_INITIALIZED_KEY = 'moadel_dz_educational_resources_init_v1';
+const LEGACY_RESOURCES_KEY = 'moadel_dz_educational_resources_v1';
+const LEGACY_INIT_KEY = 'moadel_dz_educational_resources_init_v1';
+export const RESOURCES_STORAGE_KEY = 'moadel_dz_user_contributions_v2';
+const STATIC_OVERRIDES_KEY = 'moadel_dz_static_overrides_v1';
 const MODERATION_SETTING_KEY = 'moadel_dz_requires_moderation_v1';
 
 export const MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
@@ -31,11 +37,80 @@ export interface ResourceRepository {
     input: CreateResourceInput,
     onProgress?: (percent: number) => void
   ): Promise<EducationalResource>;
-  incrementDownloads(id: string): Promise<void>;
   updateStatus(id: string, status: ResourceStatus): Promise<void>;
   deleteResource(id: string): Promise<void>;
   getModerationRequired(): boolean;
   setModerationRequired(required: boolean): Promise<void>;
+}
+
+interface StaticOverrideMap {
+  [id: string]: {
+    deleted?: boolean;
+    status?: ResourceStatus;
+  };
+}
+
+function mapArabicLevelToCycle(level: StaticEducationalFile['level']): EducationCycle {
+  switch (level) {
+    case 'ابتدائي':
+      return 'primary';
+    case 'متوسط':
+      return 'middle';
+    case 'ثانوي':
+      return 'secondary';
+    case 'جامعي':
+      return 'university';
+  }
+}
+
+function mapArabicTypeToContentType(type: StaticEducationalFile['type']): ResourceContentType {
+  switch (type) {
+    case 'فرض':
+      return 'test';
+    case 'اختبار':
+      return 'exam';
+    case 'درس':
+      return 'lesson';
+    case 'ملخص':
+      return 'summary';
+  }
+}
+
+function inferFileKindFromUrl(url: string): 'pdf' | 'word' | 'image' {
+  const lower = url.toLowerCase();
+  if (lower.endsWith('.doc') || lower.endsWith('.docx')) return 'word';
+  if (/\.(png|jpg|jpeg|webp)$/i.test(lower)) return 'image';
+  return 'pdf';
+}
+
+function mapStaticFileToResource(
+  item: StaticEducationalFile,
+  index: number,
+  overrideStatus?: ResourceStatus
+): EducationalResource {
+  const fileName = item.fileUrl.split('/').pop() || `${item.id}.pdf`;
+  const fileKind = inferFileKindFromUrl(item.fileUrl);
+
+  return {
+    id: item.id,
+    title: item.title,
+    contributorName: item.contributor,
+    bankType: item.bank,
+    contentType: mapArabicTypeToContentType(item.type),
+    hasSolution: item.hasSolution,
+    cycle: mapArabicLevelToCycle(item.level),
+    levelLabel: item.grade,
+    subjectOrModule: item.subject,
+    attachment: {
+      fileName,
+      mimeType: fileKind === 'pdf' ? 'application/pdf' : 'application/octet-stream',
+      fileKind,
+      fileUrl: item.fileUrl,
+    },
+    status: overrideStatus || 'published',
+    storageProvider: 'static',
+    createdAt: new Date(Date.UTC(2026, 11, 1) - index * 1000).toISOString(),
+  };
 }
 
 export function validateUploadFile(file: File): {
@@ -87,8 +162,8 @@ export function validateUploadFile(file: File): {
   return { valid: true, fileKind };
 }
 
-export function formatFileSize(bytes: number): string {
-  if (!bytes || bytes <= 0) return '—';
+export function formatFileSize(bytes?: number): string {
+  if (!bytes || bytes <= 0) return '';
   if (bytes < 1024) return `${bytes} بايت`;
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} ك.ب`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} م.ب`;
@@ -103,42 +178,30 @@ function readFileAsDataUrl(file: File): Promise<string> {
   });
 }
 
-class LocalResourceRepository implements ResourceRepository {
-  private readStore(): EducationalResource[] {
+class StaticAndLocalResourceRepository implements ResourceRepository {
+  private clearLegacyDummyStorage(): void {
     try {
-      const initialized = localStorage.getItem(RESOURCES_INITIALIZED_KEY) === '1';
-      const raw = localStorage.getItem(RESOURCES_STORAGE_KEY);
-      if (!raw || raw.trim().startsWith('<')) {
-        if (!initialized) {
-          localStorage.setItem(RESOURCES_INITIALIZED_KEY, '1');
-          localStorage.setItem(RESOURCES_STORAGE_KEY, JSON.stringify(SEED_EDUCATIONAL_RESOURCES));
-          return SEED_EDUCATIONAL_RESOURCES;
-        }
-        return raw && raw.trim().startsWith('<') ? SEED_EDUCATIONAL_RESOURCES : [];
-      }
-
-      const parsed = JSON.parse(raw) as EducationalResource[];
-      if (!Array.isArray(parsed)) {
-        return SEED_EDUCATIONAL_RESOURCES;
-      }
-
-      // إضافة أي ملفات مرجعية جديدة مضافة في التحديثات فقط إذا لم تُسجل التهيئة للنسخة الحالية
-      const existingIds = new Set(parsed.map((r) => r.id));
-      const newPendingSeeds = SEED_EDUCATIONAL_RESOURCES.filter(
-        (s) => s.id.includes('_pending_') && !existingIds.has(s.id) && !initialized
-      );
-      if (!initialized) {
-        localStorage.setItem(RESOURCES_INITIALIZED_KEY, '1');
-      }
-      return newPendingSeeds.length > 0 ? [...newPendingSeeds, ...parsed] : parsed;
+      localStorage.removeItem(LEGACY_RESOURCES_KEY);
+      localStorage.removeItem(LEGACY_INIT_KEY);
     } catch {
-      return SEED_EDUCATIONAL_RESOURCES;
+      // تجاهل بصمت
     }
   }
 
-  private writeStore(items: EducationalResource[]): void {
+  private readUserContributions(): EducationalResource[] {
+    this.clearLegacyDummyStorage();
     try {
-      localStorage.setItem(RESOURCES_INITIALIZED_KEY, '1');
+      const raw = localStorage.getItem(RESOURCES_STORAGE_KEY);
+      if (!raw || raw.trim().startsWith('<')) return [];
+      const parsed = JSON.parse(raw) as EducationalResource[];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private writeUserContributions(items: EducationalResource[]): void {
+    try {
       localStorage.setItem(RESOURCES_STORAGE_KEY, JSON.stringify(items));
     } catch {
       try {
@@ -149,8 +212,27 @@ class LocalResourceRepository implements ResourceRepository {
         );
         localStorage.setItem(RESOURCES_STORAGE_KEY, JSON.stringify(trimmed));
       } catch {
-        // تجاهل بصمت دون تعطيل التطبيق
+        // تجاهل بصمت
       }
+    }
+  }
+
+  private readStaticOverrides(): StaticOverrideMap {
+    try {
+      const raw = localStorage.getItem(STATIC_OVERRIDES_KEY);
+      if (!raw || raw.trim().startsWith('<')) return {};
+      const parsed = JSON.parse(raw) as StaticOverrideMap;
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  private writeStaticOverrides(map: StaticOverrideMap): void {
+    try {
+      localStorage.setItem(STATIC_OVERRIDES_KEY, JSON.stringify(map));
+    } catch {
+      // تجاهل بصمت
     }
   }
 
@@ -178,8 +260,17 @@ class LocalResourceRepository implements ResourceRepository {
     bankType?: ResourceBankType;
     includePending?: boolean;
   }): Promise<EducationalResource[]> {
-    const all = this.readStore();
-    return all
+    const overrides = this.readStaticOverrides();
+
+    const staticItems: EducationalResource[] = STATIC_FILES.filter(
+      (item) => !overrides[item.id]?.deleted
+    ).map((item, idx) => mapStaticFileToResource(item, idx, overrides[item.id]?.status));
+
+    const userItems = this.readUserContributions();
+
+    const merged = [...userItems, ...staticItems];
+
+    return merged
       .filter((item) => (options?.includePending ? true : item.status === 'published'))
       .filter((item) => (options?.bankType ? item.bankType === options.bankType : true))
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
@@ -237,22 +328,13 @@ class LocalResourceRepository implements ResourceRepository {
       status: requiresModeration ? 'pending_review' : 'published',
       storageProvider: 'local',
       createdAt: new Date().toISOString(),
-      downloadsCount: 0,
     };
 
-    const current = this.readStore();
-    this.writeStore([newItem, ...current]);
+    const current = this.readUserContributions();
+    this.writeUserContributions([newItem, ...current]);
     onProgress?.(100);
 
     return newItem;
-  }
-
-  async incrementDownloads(id: string): Promise<void> {
-    const current = this.readStore();
-    const updated = current.map((item) =>
-      item.id === id ? { ...item, downloadsCount: item.downloadsCount + 1 } : item
-    );
-    this.writeStore(updated);
   }
 
   async updateStatus(id: string, status: ResourceStatus): Promise<void> {
@@ -260,11 +342,20 @@ class LocalResourceRepository implements ResourceRepository {
     if (!validAdmin) {
       throw new Error('انتهت صلاحية جلسة المشرف. يرجى تسجيل الدخول مجدداً.');
     }
-    const current = this.readStore();
+
+    const isStatic = STATIC_FILES.some((s) => s.id === id);
+    if (isStatic) {
+      const overrides = this.readStaticOverrides();
+      overrides[id] = { ...overrides[id], status };
+      this.writeStaticOverrides(overrides);
+      return;
+    }
+
+    const current = this.readUserContributions();
     const updated = current.map((item) =>
       item.id === id ? { ...item, status } : item
     );
-    this.writeStore(updated);
+    this.writeUserContributions(updated);
   }
 
   async deleteResource(id: string): Promise<void> {
@@ -272,9 +363,18 @@ class LocalResourceRepository implements ResourceRepository {
     if (!validAdmin) {
       throw new Error('انتهت صلاحية جلسة المشرف. يرجى تسجيل الدخول مجدداً.');
     }
-    const current = this.readStore();
-    this.writeStore(current.filter((item) => item.id !== id));
+
+    const isStatic = STATIC_FILES.some((s) => s.id === id);
+    if (isStatic) {
+      const overrides = this.readStaticOverrides();
+      overrides[id] = { ...overrides[id], deleted: true };
+      this.writeStaticOverrides(overrides);
+      return;
+    }
+
+    const current = this.readUserContributions();
+    this.writeUserContributions(current.filter((item) => item.id !== id));
   }
 }
 
-export const resourcesRepository: ResourceRepository = new LocalResourceRepository();
+export const resourcesRepository: ResourceRepository = new StaticAndLocalResourceRepository();

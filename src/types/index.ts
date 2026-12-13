@@ -121,12 +121,25 @@ export type ResourceContentType = 'lesson' | 'summary' | 'test' | 'exam';
 export type ResourceStatus = 'published' | 'pending_review';
 export type SchoolTrimester = 'الفصل الأول' | 'الفصل الثاني' | 'الفصل الثالث';
 
+export interface StaticEducationalFile {
+  id: string;
+  title: string;
+  bank: ResourceBankType;
+  type: 'فرض' | 'اختبار' | 'درس' | 'ملخص';
+  level: 'ابتدائي' | 'متوسط' | 'ثانوي' | 'جامعي';
+  grade: string;
+  subject: string;
+  hasSolution: boolean;
+  contributor: string;
+  fileUrl: string;
+}
+
 export interface ResourceAttachmentMeta {
   fileName: string;
   mimeType: string;
-  sizeBytes: number;
+  sizeBytes?: number;
   fileKind: 'pdf' | 'word' | 'image';
-  /** رابط البيانات المحلي (DataURL للملفات الصغيرة أو ObjectURL للجلسة أو رابط سحابي مستقبلاً) */
+  /** المسار المباشر للملف (مثل /files/exams/example.pdf أو رابط محلي للجلسة) */
   fileUrl?: string;
   isSessionOnlyUrl?: boolean;
 }
@@ -140,21 +153,18 @@ export interface EducationalResource {
   contentType: ResourceContentType;
   hasSolution: boolean;
   cycle: EducationCycle;
-  /** السنة المدرسية (مثل 5AP، 4AM، 3AS) أو الطور الجامعي (L1..M2) */
+  /** السنة المدرسية (مثل 4AM، 3AS) أو التخصص الجامعي (مثل L1 ST) */
   levelLabel: string;
   /** الشعبة للثانوي أو الميدان/التخصص للجامعة */
   branchOrSpecialty?: string;
   /** المادة المدرسية أو اسم المقياس الجامعي */
   subjectOrModule: string;
   /** الفصل الدراسي أو السداسي الجامعي */
-  periodLabel: string;
+  periodLabel?: string;
   attachment: ResourceAttachmentMeta;
-  /** نص استعراضي مختصر للملفات المرجعية الأولية */
-  previewOutline?: string;
   status: ResourceStatus;
-  storageProvider: 'local' | 'firebase' | 'supabase';
+  storageProvider: 'static' | 'local' | 'firebase' | 'supabase';
   createdAt: string;
-  downloadsCount: number;
 }
 
 export interface CreateResourceInput {

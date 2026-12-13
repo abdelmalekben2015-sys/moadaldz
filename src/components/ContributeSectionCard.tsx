@@ -75,7 +75,7 @@ export const ContributeSectionCard: React.FC<ContributeSectionCardProps> = ({
                     بنك الفروض والاختبارات
                   </div>
                   <div className="text-[11px] text-slate-500">
-                    فروض واختبارات مع الحلول{typeof examsCount === 'number' ? ` · ${examsCount} ملف` : ''}
+                    فروض واختبارات مع الحلول{typeof examsCount === 'number' && examsCount > 0 ? ` · ${examsCount} ملف` : ''}
                   </div>
                 </div>
               </div>
@@ -96,7 +96,7 @@ export const ContributeSectionCard: React.FC<ContributeSectionCardProps> = ({
                     بنك الدروس والملخصات
                   </div>
                   <div className="text-[11px] text-slate-500">
-                    دروس، ملخصات ومطويات{typeof lessonsCount === 'number' ? ` · ${lessonsCount} ملف` : ''}
+                    دروس، ملخصات ومطويات{typeof lessonsCount === 'number' && lessonsCount > 0 ? ` · ${lessonsCount} ملف` : ''}
                   </div>
                 </div>
               </div>
