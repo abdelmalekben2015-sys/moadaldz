@@ -15,6 +15,7 @@ interface HeaderProps {
   savedCount: number;
   openSavedModal: () => void;
   openDiagnosticsModal: () => void;
+  openStandardCalc: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -22,7 +23,8 @@ export const Header: React.FC<HeaderProps> = ({
   navigate,
   savedCount,
   openSavedModal,
-  openDiagnosticsModal
+  openDiagnosticsModal,
+  openStandardCalc,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -223,8 +225,19 @@ export const Header: React.FC<HeaderProps> = ({
             </a>
           </nav>
 
-          {/* أزرار الإجراءات السريعة (سجل النتائج + قائمة الهاتف) */}
+          {/* أزرار الإجراءات السريعة (آلة حاسبة عادية + سجل النتائج + قائمة الهاتف) */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openStandardCalc}
+              className="p-2 sm:px-2.5 sm:py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/80 text-emerald-800 hover:bg-emerald-100 transition-colors flex items-center gap-1.5 text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
+              title="فتح آلة حاسبة عادية"
+              aria-label="آلة حاسبة عادية"
+            >
+              <Calculator className="w-4 h-4 shrink-0" />
+              <span className="hidden sm:inline">آلة حاسبة</span>
+            </button>
+
             <button
               onClick={openSavedModal}
               className="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-emerald-600 transition-colors relative"
@@ -269,20 +282,28 @@ export const Header: React.FC<HeaderProps> = ({
               ))}
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
               <button
                 onClick={() => { openDiagnosticsModal(); setMobileMenuOpen(false); }}
                 className="text-emerald-700 flex items-center gap-1 font-bold"
               >
                 <ShieldCheck className="w-4 h-4" />
-                <span>فحص دقة المحرك الحسابي</span>
+                <span>فحص المحرك</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => { openStandardCalc(); setMobileMenuOpen(false); }}
+                className="text-emerald-800 flex items-center gap-1 font-bold"
+              >
+                <Calculator className="w-4 h-4" />
+                <span>آلة حاسبة عادية</span>
               </button>
               <button
                 onClick={() => { openSavedModal(); setMobileMenuOpen(false); }}
                 className="text-slate-600 flex items-center gap-1 font-medium"
               >
                 <History className="w-4 h-4" />
-                <span>النتائج المحفوظة ({savedCount})</span>
+                <span>المحفوظة ({savedCount})</span>
               </button>
             </div>
           </div>

@@ -27,6 +27,7 @@ import { AdminPreviewModal } from './components/AdminPreviewModal';
 import { EducationalBankView } from './components/EducationalBankView';
 import { ContributeModal } from './components/ContributeModal';
 import { AdminAuthModal } from './components/AdminAuthModal';
+import { StandardCalculatorModal } from './components/StandardCalculatorModal';
 import { SavedResult, ResourceBankType } from './types';
 import { ARTICLES_DB } from './data/articlesData';
 import { resourcesRepository } from './services/resourcesRepository';
@@ -60,6 +61,7 @@ export default function App() {
   const [isAdminPreviewModalOpen, setIsAdminPreviewModalOpen] = useState(false);
   const [isAdminAuthModalOpen, setIsAdminAuthModalOpen] = useState(false);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [isStandardCalcOpen, setIsStandardCalcOpen] = useState(false);
   const [isContributeModalOpen, setIsContributeModalOpen] = useState(false);
   const [contributeDefaultBank, setContributeDefaultBank] = useState<ResourceBankType>('exams');
   const [resourcesRefreshSignal, setResourcesRefreshSignal] = useState(0);
@@ -298,7 +300,13 @@ export default function App() {
       return <TargetGradeCalculator navigate={navigate} />;
     }
     if (currentPath === '/university') {
-      return <UniversityCalculator onSaveResult={handleSaveResult} navigate={navigate} />;
+      return (
+        <UniversityCalculator
+          onSaveResult={handleSaveResult}
+          navigate={navigate}
+          onOpenStandardCalc={() => setIsStandardCalcOpen(true)}
+        />
+      );
     }
     if (currentPath === '/bac') {
       return <BacCalculator onSaveResult={handleSaveResult} navigate={navigate} />;
@@ -392,6 +400,7 @@ export default function App() {
         savedCount={savedResults.length}
         openSavedModal={() => setIsSavedModalOpen(true)}
         openDiagnosticsModal={() => setIsDiagnosticsModalOpen(true)}
+        openStandardCalc={() => setIsStandardCalcOpen(true)}
       />
 
       {/* شريط الأدوات العائم في أسفل الشاشة للهواتف المحمولة */}
@@ -487,6 +496,11 @@ export default function App() {
         defaultBankType={contributeDefaultBank}
         navigate={navigate}
         onResourceCreated={() => setResourcesRefreshSignal(prev => prev + 1)}
+      />
+
+      <StandardCalculatorModal
+        isOpen={isStandardCalcOpen}
+        onClose={() => setIsStandardCalcOpen(false)}
       />
 
     </div>

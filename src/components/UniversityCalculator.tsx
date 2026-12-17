@@ -35,6 +35,7 @@ import {
 interface UniversityCalculatorProps {
   onSaveResult: (result: SavedResult) => void;
   navigate?: (path: string) => void;
+  onOpenStandardCalc?: () => void;
 }
 
 interface StoredSemesterState {
@@ -163,7 +164,11 @@ function loadInitialPersistedState(): PersistedUniversityState {
   }
 }
 
-export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({ onSaveResult, navigate }) => {
+export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({
+  onSaveResult,
+  navigate,
+  onOpenStandardCalc,
+}) => {
   const initialPersisted = useMemo(() => loadInitialPersistedState(), []);
 
   const [cycle, setCycle] = useState<UniversityCycle>(initialPersisted.cycle);
@@ -904,6 +909,18 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({ onSa
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{resetNotification ? 'تمت استعادة القالب!' : 'استعادة القالب الافتراضي'}</span>
               </button>
+
+              {onOpenStandardCalc && (
+                <button
+                  type="button"
+                  onClick={onOpenStandardCalc}
+                  title="فتح الآلة الحاسبة المساعدة (عادية وعلمية)"
+                  className="px-3.5 py-2 rounded-xl bg-amber-400/95 hover:bg-amber-300 text-slate-950 text-xs font-black flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer whitespace-nowrap"
+                >
+                  <Calculator className="w-3.5 h-3.5" />
+                  <span>آلة حاسبة (عادية / علمية)</span>
+                </button>
+              )}
             </div>
 
             <span className="text-[11px] text-emerald-100/90 font-medium">
