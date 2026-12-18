@@ -104,7 +104,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           >
             <Award className="w-5 h-5 text-[#FEF08A] mb-1.5" />
             <span className="font-bold text-xs sm:text-sm text-[#FFFFFF]">حاسبة البكالوريا</span>
-            <span className="text-[10px] sm:text-[11px] font-medium text-[#FEF08A]">الشعب السبع 2026</span>
+            <span className="text-[10px] sm:text-[11px] font-medium text-[#FEF08A]">الشعب السبع 2026/2027</span>
           </a>
 
           {/* 3. المعدل الفصلي */}
@@ -337,10 +337,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 md:p-8 shadow-xs space-y-4 text-right mb-16 md:mb-0">
         <div className="space-y-2">
           <h2 className="text-base sm:text-lg md:text-xl font-black text-slate-900">
-            حساب معدل الجامعة ST 2026 (علوم وتكنولوجيا LMD)
+            حساب معدل الجامعة ST 2026/2027 (علوم وتكنولوجيا LMD)
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-4xl">
-            توفّر منصتنا أداة متكاملة لـ حساب المعدل الجزائر لطلبة التعليم العالي، بما في ذلك حساب معدل الجامعة ST 2026 لتخصص علوم وتكنولوجيا للسنة الأولى والثانية وفق نظام LMD. يمكنك حساب المعدل الفصلي والسنوي عبر دمج نقاط الأعمال الموجهة والتطبيقية (TD/TP) مع علامة الامتحان حسب معاملات كل مقياس وأرصدته.
+            توفّر منصتنا أداة متكاملة لحساب المعدل في الجزائر لطلبة التعليم العالي، بما في ذلك حساب معدل الجامعة ST 2026/2027 لتخصص علوم وتكنولوجيا للسنة الأولى والثانية وفق نظام LMD. يمكنك حساب المعدل الفصلي والسنوي عبر دمج نقاط الأعمال الموجهة والتطبيقية (TD/TP) مع علامة الامتحان حسب معاملات كل مقياس وأرصدته.
           </p>
         </div>
 

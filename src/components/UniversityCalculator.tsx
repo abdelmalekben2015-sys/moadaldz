@@ -656,7 +656,7 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({
 
           <div>
             <h1 className="text-2xl md:text-4xl font-black tracking-tight mb-2">
-              حاسبة معدل الجامعة LMD الجزائر — جميع الأطوار والميادين 2026
+              حاسبة معدل الجامعة LMD الجزائر — جميع الأطوار والميادين 2026/2027
             </h1>
             <p className="text-emerald-100/90 text-xs md:text-sm leading-relaxed max-w-3xl">
               احسب معدل السداسي والمعدل السنوي لطلبة الليسانس (L1، L2، L3) والماستر (M1، M2) في الميادين الـ 14 المعتمدة بالجزائر (بما فيها L1 MI وL1 ST)، مع حساب الوحدات التعليمية (UEF، UEM، UED، UET)، الأرصدة، التعويض السداسي والسنوي، ووضع التخصص المخصص القابل للتعديل الكامل.
@@ -1636,7 +1636,7 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({
         <div className="border-b border-slate-100 pb-4 space-y-2">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">
             <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
-            <span>دليل الطالب الجامعي 2026 — القرار 712</span>
+            <span>دليل الطالب الجامعي 2026/2027 — القرار 712</span>
           </div>
           <h2 className="text-lg sm:text-2xl font-black text-slate-900">
             كيف يُحسب معدل السداسي والمعدل السنوي في نظام LMD لجميع الميادين؟
@@ -1762,7 +1762,7 @@ export const UniversityCalculator: React.FC<UniversityCalculatorProps> = ({
             <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                  مرجع L1 ST (علوم وتكنولوجيا 2026)
+                  مرجع L1 ST (علوم وتكنولوجيا 2026/2027)
                 </h3>
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 shrink-0">
                   30 رصيداً · معامل 14
