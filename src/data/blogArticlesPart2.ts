@@ -19,6 +19,8 @@ export const BLOG_ARTICLES_PART_2: BlogArticle[] = [
     publishedDate: '2026-12-15',
     readTime: '7 دقائق',
     author: 'فريق التحرير التعليمي — معدل DZ',
+    coverImage: '/images/blog/bac-coefficients-cover.webp',
+    coverAlt: 'قسم دراسي مشمس يعبّر عن التحضير لامتحان البكالوريا وحساب معاملات الشعب في الجزائر',
     ctaRoute: '/bac',
     ctaLabel: 'افتح حاسبة معدل البكالوريا',
     ctaDescription:
@@ -135,6 +137,8 @@ export const BLOG_ARTICLES_PART_2: BlogArticle[] = [
     publishedDate: '2026-12-16',
     readTime: '6 دقائق',
     author: 'فريق التحرير التعليمي — معدل DZ',
+    coverImage: '/images/blog/target-grade-planning-cover.webp',
+    coverAlt: 'دفتر تخطيط وأقلام تحديد ترمز إلى التخطيط للمعدل المستهدف قبل الامتحانات',
     ctaRoute: '/target-grade',
     ctaLabel: 'افتح حاسبة النقطة المطلوبة للنجاح',
     ctaDescription:
@@ -246,6 +250,8 @@ export const BLOG_ARTICLES_PART_2: BlogArticle[] = [
     publishedDate: '2026-12-17',
     readTime: '6 دقائق',
     author: 'فريق التحرير التعليمي — معدل DZ',
+    coverImage: '/images/blog/bem-average-cover.webp',
+    coverAlt: 'أدوات مدرسية وكراريس منظمة ترمز إلى حساب معدل شهادة التعليم المتوسط BEM',
     ctaRoute: '/semestre',
     ctaLabel: 'افتح حاسبة المعدل الفصلي للمتوسط',
     ctaDescription:
@@ -355,6 +361,8 @@ export const BLOG_ARTICLES_PART_2: BlogArticle[] = [
     publishedDate: '2026-12-18',
     readTime: '6 دقائق',
     author: 'فريق التحرير التعليمي — معدل DZ',
+    coverImage: '/images/blog/study-time-management-cover.webp',
+    coverAlt: 'ساعة يد ودفتر وكأس شاي في الطبيعة تمثل تنظيم وقت المراجعة وتفادي التوتر',
     ctaRoute: '/target-grade',
     ctaLabel: 'خطّط أهدافك قبل المراجعة',
     ctaDescription:
@@ -464,6 +472,8 @@ export const BLOG_ARTICLES_PART_2: BlogArticle[] = [
     publishedDate: '2026-12-19',
     readTime: '6 دقائق',
     author: 'فريق التحرير التعليمي — معدل DZ',
+    coverImage: '/images/blog/scientific-calculator-guide-cover.webp',
+    coverAlt: 'لقطة قريبة لآلة حاسبة علمية فوق ورق بياني لشرح استخدامها في الرياضيات والفيزياء',
     ctaRoute: '/university',
     ctaLabel: 'افتح الآلة الحاسبة العلمية الآن',
     ctaDescription:

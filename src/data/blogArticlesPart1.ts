@@ -267,6 +267,8 @@ export const BLOG_ARTICLES_PART_1: BlogArticle[] = [
     publishedDate: '2026-12-12',
     readTime: '6 دقائق',
     author: 'فريق التحرير التعليمي — معدل DZ',
+    coverImage: '/images/blog/rattrapage-guide-cover.webp',
+    coverAlt: 'مدرج جامعي بإضاءة طبيعية يعبّر عن التحضير لامتحان الاستدراك الجامعي Rattrapage',
     ctaRoute: '/rattrapage',
     ctaLabel: 'احسب نقطة الاستدراك المطلوبة',
     ctaDescription:
@@ -376,6 +378,8 @@ export const BLOG_ARTICLES_PART_1: BlogArticle[] = [
     publishedDate: '2026-12-13',
     readTime: '6 دقائق',
     author: 'فريق التحرير التعليمي — معدل DZ',
+    coverImage: '/images/blog/lmd-units-credits-cover.webp',
+    coverAlt: 'مكتبة جامعية منظمة ترمز إلى تقسيم الوحدات التعليمية والأرصدة الـ 30 في نظام LMD',
     ctaRoute: '/university',
     ctaLabel: 'اعرض توزيع وحدات تخصصك الآن',
     ctaDescription:
@@ -467,6 +471,8 @@ export const BLOG_ARTICLES_PART_1: BlogArticle[] = [
     publishedDate: '2026-12-14',
     readTime: '7 دقائق',
     author: 'فريق التحرير التعليمي — معدل DZ',
+    coverImage: '/images/blog/l1-st-mi-guide-cover.webp',
+    coverAlt: 'قاعة مخبر حاسوب وأدوات هندسية تمثل تخصصات L1 ST و L1 MI في الجامعة الجزائرية',
     ctaRoute: '/university',
     ctaLabel: 'افتح قالب L1 ST و L1 MI مباشرة',
     ctaDescription:
