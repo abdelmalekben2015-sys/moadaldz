@@ -6,3 +6,22 @@
 /robots.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=86400
+
+/exams-bank
+  X-Robots-Tag: noindex, nofollow
+
+/exams-bank/*
+  X-Robots-Tag: noindex, nofollow
+
+/lessons-bank
+  X-Robots-Tag: noindex, nofollow
+
+/lessons-bank/*
+  X-Robots-Tag: noindex, nofollow
+
+/contribute
+  X-Robots-Tag: noindex, nofollow
+
+/contribute/*
+  X-Robots-Tag: noindex, nofollow
+

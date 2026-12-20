@@ -33,10 +33,10 @@ export const Header: React.FC<HeaderProps> = ({
     { label: 'حاسبة الاستدراك', path: '/rattrapage', icon: <Sparkles className="w-4 h-4 text-amber-500" />, badge: 'الأهم' },
     { label: 'معدل البكالوريا', path: '/bac', icon: <Award className="w-4 h-4 text-emerald-600" /> },
     { label: 'المعدل الفصلي', path: '/semestre', icon: <Calculator className="w-4 h-4 text-blue-600" /> },
-    { label: 'العلامة المطلوبة للنجاح', path: '/target-grade', icon: <TrendingUp className="w-4 h-4 text-amber-600" /> },
-    { label: 'المعدل الجامعي LMD', path: '/university', icon: <Award className="w-4 h-4 text-indigo-600" /> },
-    { label: 'المدونة', path: '/blog', icon: <BookOpen className="w-4 h-4 text-emerald-700" />, badge: 'جديد' },
-    { label: 'دليل المعدلات', path: '/guide', icon: <BookOpen className="w-4 h-4 text-purple-600" /> },
+    { label: 'حاسبة الهدف', path: '/target-grade', icon: <TrendingUp className="w-4 h-4 text-amber-600 shrink-0" /> },
+    { label: 'الجامعي LMD', path: '/university', icon: <Award className="w-4 h-4 text-indigo-600 shrink-0" /> },
+    { label: 'المدونة', path: '/blog', icon: <BookOpen className="w-4 h-4 text-emerald-700 shrink-0" />, badge: 'جديد' },
+    { label: 'دليل المعدلات', path: '/guide', icon: <BookOpen className="w-4 h-4 text-purple-600 shrink-0" /> },
   ];
 
   const handleNav = (path: string) => {
@@ -56,8 +56,8 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="bg-[#064e3b] text-emerald-100 text-[11px] py-1.5 px-4 font-medium border-b border-emerald-950/30">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-            <span className="font-bold text-white">الموسم الدراسي 2026/2027 — مرجع حسابي استرشادي مطابق للمناهج الرسمية لوزارة التربية والتعليم العالي</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block shrink-0"></span>
+            <span className="font-bold text-white">الموسم الدراسي 2026/2027 — حساب استرشادي وفق معاملات نظام التعليم في الجزائر</span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -78,29 +78,31 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* 2. شريط التنقل الرئيسي */}
       <header className="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-xs">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
           
           {/* الشعار والهوية مطابقة للصورة تماماً */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center min-w-0">
             <a 
               href="/"
               onClick={(e) => handleNavLinkClick(e, '/')}
-              className="flex items-center gap-2.5 text-right cursor-pointer focus:outline-none group"
+              className="flex items-center gap-2 sm:gap-2.5 text-right cursor-pointer focus:outline-none group min-w-0"
               title="معدل DZ — الصفحة الرئيسية"
             >
-              <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
-                <Calculator className="w-5 h-5" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
+                <Calculator className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xl font-black text-slate-900 tracking-tight">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <span className="text-lg sm:text-xl font-black text-slate-900 tracking-tight whitespace-nowrap">
                     معدل <span className="text-emerald-600">DZ</span>
                   </span>
-                  <span className="text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold px-2 py-0.5 rounded-full">
+                  <span className="text-[9px] sm:text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap">
                     2026/2027
                   </span>
                 </div>
-                <span className="text-[10px] text-slate-500 font-semibold block">احسب معدلك، اعرف فرصتك، واستعد للنجاح</span>
+                <span className="text-[9px] min-[420px]:text-[10px] text-slate-500 font-semibold block whitespace-nowrap leading-tight">
+                  احسب معدلك، اعرف فرصتك، واستعد للنجاح
+                </span>
               </div>
             </a>
           </div>
@@ -213,11 +215,11 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* أزرار الإجراءات السريعة (آلة حاسبة عادية + سجل النتائج + قائمة الهاتف) */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={openStandardCalc}
-              className="p-2 sm:px-2.5 sm:py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/80 text-emerald-800 hover:bg-emerald-100 transition-colors flex items-center gap-1.5 text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
+              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/80 text-emerald-800 hover:bg-emerald-100 transition-colors flex items-center gap-1.5 text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
               title="فتح آلة حاسبة عادية"
               aria-label="آلة حاسبة عادية"
             >
@@ -227,7 +229,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={openSavedModal}
-              className="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-emerald-600 transition-colors relative"
+              className="p-1.5 sm:p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-emerald-600 transition-colors relative shrink-0"
               title="النتائج المحفوظة"
             >
               <History className="w-4 h-4" />
@@ -240,7 +242,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100"
+              className="lg:hidden p-1.5 sm:p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 shrink-0"
               aria-label="القائمة الرئيسية"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -251,13 +253,13 @@ export const Header: React.FC<HeaderProps> = ({
         {/* قائمة الهاتف المحمول المنسدلة */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-5 space-y-2.5 shadow-lg">
-            <div className="grid grid-cols-2 gap-2 text-xs font-bold">
+            <div className="grid grid-cols-2 gap-2 text-[11px] sm:text-xs font-bold">
               {navLinks.map((item) => (
                 <a
                   key={item.path}
                   href={item.path}
                   onClick={(e) => handleNavLinkClick(e, item.path)}
-                  className={`p-3 rounded-2xl flex items-center gap-2 text-right transition-all ${
+                  className={`px-2.5 py-3 rounded-2xl flex items-center gap-2 text-right transition-all ${
                     item.path === '/'
                       ? currentPath === '/'
                         ? 'bg-emerald-600 text-white font-bold shadow-xs'
@@ -268,7 +270,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }`}
                 >
                   {item.icon}
-                  <span className="truncate">{item.label}</span>
+                  <span className="whitespace-nowrap">{item.label}</span>
                 </a>
               ))}
             </div>

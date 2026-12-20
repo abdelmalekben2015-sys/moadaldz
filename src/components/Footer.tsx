@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-slate-900 text-slate-300 mt-20 border-t border-slate-800 text-right">
+    <footer className="bg-slate-900 text-slate-300 mt-12 md:mt-20 border-t border-slate-800 text-right pb-[calc(88px+env(safe-area-inset-bottom))] md:pb-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
           
