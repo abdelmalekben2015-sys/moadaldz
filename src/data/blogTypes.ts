@@ -40,6 +40,8 @@ export interface BlogArticle {
   publishedDate: string;
   readTime: string;
   author: string;
+  coverImage?: string;
+  coverAlt?: string;
   sections: BlogSection[];
   faqs: BlogFaqItem[];
   ctaRoute: string;

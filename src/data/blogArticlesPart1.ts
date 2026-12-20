@@ -19,6 +19,8 @@ export const BLOG_ARTICLES_PART_1: BlogArticle[] = [
     publishedDate: '2026-12-10',
     readTime: '7 دقائق',
     author: 'فريق التحرير التعليمي — معدل DZ',
+    coverImage: '/images/blog/lmd-guide-cover.webp',
+    coverAlt: 'حرم جامعي يعبّر عن دليل نظام التعليم العالي LMD في الجزائر',
     ctaRoute: '/university',
     ctaLabel: 'افتح حاسبة معدل الجامعة LMD',
     ctaDescription:
@@ -145,6 +147,8 @@ export const BLOG_ARTICLES_PART_1: BlogArticle[] = [
     publishedDate: '2026-12-11',
     readTime: '6 دقائق',
     author: 'فريق التحرير التعليمي — معدل DZ',
+    coverImage: '/images/blog/l1-st-semester-gpa-cover.webp',
+    coverAlt: 'مكتب دراسة يضم حاسوباً وآلة حاسبة علمية لشرح حساب معدل السداسي والتعويض L1 ST',
     ctaRoute: '/university',
     ctaLabel: 'احسب معدلك السداسي والسنوي الآن',
     ctaDescription:

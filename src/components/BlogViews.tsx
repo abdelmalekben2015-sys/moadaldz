@@ -258,40 +258,62 @@ export const BlogListView: React.FC<BlogListViewProps> = ({ navigate }) => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          {filteredArticles.map((art) => (
+          {filteredArticles.map((art, idx) => (
             <article
               key={art.slug}
-              className="group bg-white border border-slate-200 hover:border-emerald-300 rounded-2xl p-5 sm:p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between text-right"
+              className="group bg-white border border-slate-200 hover:border-emerald-300 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between text-right"
             >
-              <div className="space-y-3">
-                {/* بيانات المقال بدون شارات مكدسة */}
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-500 font-semibold">
-                  <span className="text-emerald-700 font-bold">{art.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{formatArabicDate(art.publishedDate)}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="w-3 h-3" />
-                    {art.readTime}
-                  </span>
-                </div>
-
-                <h2 className="text-base sm:text-lg font-black text-slate-900 leading-snug group-hover:text-emerald-800 transition-colors">
+              <div>
+                {art.coverImage && (
                   <a
                     href={`/blog/${art.slug}`}
                     onClick={(e) => handleLinkClick(e, `/blog/${art.slug}`)}
-                    className="focus:outline-none"
+                    className="block aspect-video w-full overflow-hidden bg-slate-100 rounded-t-2xl"
+                    tabIndex={-1}
+                    aria-hidden="true"
                   >
-                    {art.title}
+                    <img
+                      src={art.coverImage}
+                      alt={art.coverAlt || art.title}
+                      width={1344}
+                      height={756}
+                      loading={idx < 2 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                    />
                   </a>
-                </h2>
+                )}
 
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {art.excerpt}
-                </p>
+                <div className="p-5 sm:p-6 pb-0 space-y-3">
+                  {/* بيانات المقال بدون شارات مكدسة */}
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-500 font-semibold">
+                    <span className="text-emerald-700 font-bold">{art.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="tabular-nums">{formatArabicDate(art.publishedDate)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="w-3 h-3" />
+                      {art.readTime}
+                    </span>
+                  </div>
+
+                  <h2 className="text-base sm:text-lg font-black text-slate-900 leading-snug group-hover:text-emerald-800 transition-colors">
+                    <a
+                      href={`/blog/${art.slug}`}
+                      onClick={(e) => handleLinkClick(e, `/blog/${art.slug}`)}
+                      className="focus:outline-none"
+                    >
+                      {art.title}
+                    </a>
+                  </h2>
+
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {art.excerpt}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div className="mx-5 sm:mx-6 mb-5 sm:mb-6 mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
                 <a
                   href={`/blog/${art.slug}`}
                   onClick={(e) => handleLinkClick(e, `/blog/${art.slug}`)}
@@ -368,6 +390,9 @@ export const BlogArticleView: React.FC<BlogArticleViewProps> = ({
           '@type': 'WebPage',
           '@id': canonicalUrl,
         },
+        ...(article.coverImage
+          ? { image: `${window.location.origin}${article.coverImage}` }
+          : {}),
       },
     ];
 
@@ -442,8 +467,22 @@ export const BlogArticleView: React.FC<BlogArticleViewProps> = ({
       </nav>
 
       {/* البطاقة الرئيسية للمقال */}
-      <article className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 md:p-10 shadow-xs space-y-5">
-        <header className="space-y-4 pb-6 border-b border-slate-100">
+      <article className="bg-white border border-slate-200/80 rounded-3xl overflow-hidden shadow-xs">
+        {article.coverImage && (
+          <div className="aspect-video w-full overflow-hidden bg-slate-100">
+            <img
+              src={article.coverImage}
+              alt={article.coverAlt || article.title}
+              width={1344}
+              height={756}
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        )}
+
+        <div className="p-6 sm:p-8 md:p-10 space-y-5">
+          <header className="space-y-4 pb-6 border-b border-slate-100">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-slate-500">
             <span className="text-emerald-700 font-bold">{article.category}</span>
             <span aria-hidden="true">·</span>
@@ -573,6 +612,7 @@ export const BlogArticleView: React.FC<BlogArticleViewProps> = ({
             </a>
           )}
         </section>
+        </div>
       </article>
 
       {/* مقالات ذات صلة */}

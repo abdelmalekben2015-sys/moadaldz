@@ -263,6 +263,42 @@ export default function App() {
       document.head.appendChild(robotsMeta);
     }
     robotsMeta.setAttribute('content', isKnownRoute ? 'index, follow' : 'noindex, nofollow');
+
+    // تحديث og:image و twitter:image ديناميكياً لصفحات المقالات التي تملك صورة غلاف
+    const activeBlogArticle = currentPath.startsWith('/blog/')
+      ? findBlogArticle(currentPath.split('/')[2])
+      : undefined;
+    let ogImageMeta = document.querySelector('meta[property="og:image"]');
+    let ogImageAltMeta = document.querySelector('meta[property="og:image:alt"]');
+    let twImageMeta = document.querySelector('meta[name="twitter:image"]');
+    if (activeBlogArticle?.coverImage) {
+      const fullImageUrl = `${window.location.origin}${activeBlogArticle.coverImage}`;
+      const imageAlt = activeBlogArticle.coverAlt || activeBlogArticle.title;
+      if (!ogImageMeta) {
+        ogImageMeta = document.createElement('meta');
+        ogImageMeta.setAttribute('property', 'og:image');
+        document.head.appendChild(ogImageMeta);
+      }
+      ogImageMeta.setAttribute('content', fullImageUrl);
+
+      if (!ogImageAltMeta) {
+        ogImageAltMeta = document.createElement('meta');
+        ogImageAltMeta.setAttribute('property', 'og:image:alt');
+        document.head.appendChild(ogImageAltMeta);
+      }
+      ogImageAltMeta.setAttribute('content', imageAlt);
+
+      if (!twImageMeta) {
+        twImageMeta = document.createElement('meta');
+        twImageMeta.setAttribute('name', 'twitter:image');
+        document.head.appendChild(twImageMeta);
+      }
+      twImageMeta.setAttribute('content', fullImageUrl);
+    } else {
+      if (ogImageMeta) ogImageMeta.remove();
+      if (ogImageAltMeta) ogImageAltMeta.remove();
+      if (twImageMeta) twImageMeta.remove();
+    }
   }, [currentPath]);
 
   // تصيير المحتوى حسب المسار الحالي
