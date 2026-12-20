@@ -5,25 +5,21 @@
 
 import React from 'react';
 import { 
-  Calculator, Shield, ShieldCheck, Mail, BookOpen, 
-  Sparkles, CheckCircle2, Award, Heart, Lock, Unlock
+  Calculator, ShieldCheck, BookOpen, 
+  Sparkles, CheckCircle2
 } from 'lucide-react';
-import { ARTICLES_DB } from '../data/articlesData';
+import { BLOG_ARTICLES } from '../data/blogData';
 
 interface FooterProps {
   navigate: (path: string) => void;
   openRulesModal: () => void;
   openAdminPreviewModal: () => void;
-  openAdminAuthModal: () => void;
-  isAdmin: boolean;
 }
 
 export const Footer: React.FC<FooterProps> = ({ 
   navigate, 
   openRulesModal,
   openAdminPreviewModal,
-  openAdminAuthModal,
-  isAdmin,
 }) => {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -67,19 +63,6 @@ export const Footer: React.FC<FooterProps> = ({
                 className="inline-flex items-center gap-1 bg-slate-800 hover:bg-slate-750 text-slate-300 px-2.5 py-1 rounded border border-slate-700 font-medium"
               >
                 <span>إدارة القواعد (المشرف)</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={openAdminAuthModal}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded border font-bold cursor-pointer ${
-                  isAdmin
-                    ? 'bg-emerald-900/60 border-emerald-500 text-emerald-300'
-                    : 'bg-slate-800 hover:bg-slate-750 border-slate-700 text-amber-300'
-                }`}
-              >
-                {isAdmin ? <Unlock className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
-                <span>{isAdmin ? 'وضع المشرف مفعّل' : 'وضع المشرف (بنوك الملفات)'}</span>
               </button>
             </div>
           </div>
@@ -136,34 +119,35 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href="/exams-bank"
-                  onClick={(e) => handleLinkClick(e, '/exams-bank')}
-                  className="hover:text-emerald-400"
+                  href="/blog"
+                  onClick={(e) => handleLinkClick(e, '/blog')}
+                  className="hover:text-emerald-400 flex items-center gap-1 font-bold text-emerald-300"
                 >
-                  بنك الفروض والاختبارات
+                  <BookOpen className="w-3 h-3" />
+                  <span>المدونة التعليمية</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="/lessons-bank"
-                  onClick={(e) => handleLinkClick(e, '/lessons-bank')}
+                  href="/guide"
+                  onClick={(e) => handleLinkClick(e, '/guide')}
                   className="hover:text-emerald-400"
                 >
-                  بنك الدروس والملخصات
+                  دليل المعدلات
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* العمود 3: مقالات ودليل المعدلات */}
+          {/* العمود 3: أحدث مقالات المدونة */}
           <div>
-            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-3">أدلة وشروحات تعليمية</h4>
+            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-3">أحدث مقالات المدونة</h4>
             <ul className="space-y-2 text-xs">
-              {ARTICLES_DB.slice(0, 4).map((art) => (
+              {BLOG_ARTICLES.slice(0, 4).map((art) => (
                 <li key={art.slug}>
                   <a 
-                    href={`/guide/${art.slug}`}
-                    onClick={(e) => handleLinkClick(e, `/guide/${art.slug}`)} 
+                    href={`/blog/${art.slug}`}
+                    onClick={(e) => handleLinkClick(e, `/blog/${art.slug}`)} 
                     className="hover:text-emerald-400 line-clamp-1 text-slate-400 hover:underline"
                   >
                     {art.title}
@@ -172,11 +156,11 @@ export const Footer: React.FC<FooterProps> = ({
               ))}
               <li>
                 <a
-                  href="/guide"
-                  onClick={(e) => handleLinkClick(e, '/guide')}
+                  href="/blog"
+                  onClick={(e) => handleLinkClick(e, '/blog')}
                   className="text-emerald-400 font-bold hover:underline"
                 >
-                  جميع الأدلة التعليمية ←
+                  جميع مقالات المدونة ←
                 </a>
               </li>
             </ul>

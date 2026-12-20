@@ -9,25 +9,18 @@ import React, { useState } from 'react';
 import { 
   Sparkles, Calculator, TrendingUp, Award, ChevronDown, ArrowLeft, ShieldCheck, BookOpen
 } from 'lucide-react';
-import { ContributeSectionCard } from './ContributeSectionCard';
-import { ResourceBankType } from '../types';
+import { BLOG_ARTICLES } from '../data/blogData';
 
 interface HomeViewProps {
   navigate: (path: string) => void;
   openRulesModal: () => void;
   openDiagnosticsModal: () => void;
-  onOpenUpload: (defaultBank?: ResourceBankType) => void;
-  examsCount?: number;
-  lessonsCount?: number;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({ 
   navigate, 
   openRulesModal,
   openDiagnosticsModal,
-  onOpenUpload,
-  examsCount,
-  lessonsCount,
 }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
@@ -174,13 +167,60 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* بطاقة ساهم معنا في إثراء المحتوى التعليمي وربطها ببنكي الفروض والدروس */}
-      <ContributeSectionCard
-        onOpenUpload={onOpenUpload}
-        navigate={navigate}
-        examsCount={examsCount}
-        lessonsCount={lessonsCount}
-      />
+      {/* أحدث مقالات المدونة التعليمية */}
+      <section className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 shadow-xs space-y-5 text-right">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1.5 text-emerald-700 text-xs font-bold">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>المدونة التعليمية · جديد</span>
+            </span>
+            <h2 className="text-lg sm:text-xl font-black text-slate-900">
+              أحدث المقالات والأدلة للطالب الجزائري
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              شروحات مفصلة وأمثلة محلولة حول نظام LMD، الاستدراك، معاملات البكالوريا، BEM، وطرق المراجعة.
+            </p>
+          </div>
+          <a
+            href="/blog"
+            onClick={(e) => handleLinkClick(e, '/blog')}
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition-colors"
+          >
+            <span>تصفح جميع المقالات (10)</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          {[BLOG_ARTICLES[0], BLOG_ARTICLES[5], BLOG_ARTICLES[9]].map((art) => (
+            <a
+              key={art.slug}
+              href={`/blog/${art.slug}`}
+              onClick={(e) => handleLinkClick(e, `/blog/${art.slug}`)}
+              className="group p-4 rounded-2xl bg-slate-50/70 hover:bg-emerald-50/50 border border-slate-200/80 hover:border-emerald-300 transition-all flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2">
+                <p className="text-[11px] font-semibold text-slate-500">
+                  <span className="text-emerald-700 font-bold">{art.category}</span>
+                  <span className="mx-1.5" aria-hidden="true">·</span>
+                  <span>{art.readTime}</span>
+                </p>
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 leading-snug group-hover:text-emerald-800 line-clamp-2">
+                  {art.title}
+                </h3>
+                <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed line-clamp-2">
+                  {art.excerpt}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
+                <span>قراءة المقال</span>
+                <ArrowLeft className="w-3.5 h-3.5" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       {/* 3. قسم دليل التلميذ الجزائري - متطابق تماماً مع الصورة المرفقة */}
       <section className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 md:p-8 shadow-xs space-y-5">

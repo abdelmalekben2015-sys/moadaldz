@@ -121,13 +121,58 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://moadaldz.pages.dev/exams-bank</loc>
+    <loc>https://moadaldz.pages.dev/blog</loc>
     <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://moadaldz.pages.dev/blog/comprehensive-guide-lmd-system-algeria</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moadaldz.pages.dev/lessons-bank</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://moadaldz.pages.dev/blog/how-to-calculate-semester-annual-compensation-lmd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moadaldz.pages.dev/blog/university-rattrapage-rules-final-grade-algeria</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moadaldz.pages.dev/blog/difference-uef-uem-ued-uet-30-credits</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moadaldz.pages.dev/blog/guide-l1-st-and-l1-mi-modules-coefficients-study-tips</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moadaldz.pages.dev/blog/bac-algeria-all-streams-coefficients-guide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moadaldz.pages.dev/blog/plan-target-average-required-grades-before-exams</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moadaldz.pages.dev/blog/bem-4am-middle-school-average-calculation-example</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moadaldz.pages.dev/blog/practical-study-time-management-exam-stress-tips</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moadaldz.pages.dev/blog/how-to-use-scientific-calculator-math-physics-tips</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>
